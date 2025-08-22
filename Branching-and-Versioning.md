@@ -51,6 +51,28 @@ through PRs with passing CI and at least one reviewer approval.
 
 ---
 
+## Branch lifecycles
+
+To avoid ambiguity, here’s how each branch type begins, ends, and interacts:
+
+- **Feature branches**
+  - **Start**: from `develop`.
+  - **End**: merged into `develop` via PR, then closed/deleted.
+  - **Purpose**: new features, refactors, or non-urgent fixes. They never linger once merged.
+
+- **Release branches**
+  - **Start**: from `develop` when we’re ready to stabilize a version.
+  - **QA**: happens here. Only bug fixes are allowed.
+  - **Fixes**: land on the release branch first, then must be merged back into `develop`.
+  - **End**: merged into `main` (tagged release) and also merged back into `develop`, then deleted.
+
+- **Hotfix branches**
+  - **Start**: from `main` to fix a production issue.
+  - **Scope**: urgent bug fixes only — no features.
+  - **End**: merged into `main` (tagged release) and merged into `develop`, then deleted.
+
+---  
+
 ## Versioning (SemVer)
 
 We use Semantic Versioning: **MAJOR.MINOR.PATCH**
