@@ -139,7 +139,7 @@ PATCH bumps only come from hotfixes.
 - **CI/CD**: CircleCI builds PRs and protected branches, enforces checks, and
   runs releases.
 - **Artifact repository**: Maven Central.
-- **Group coordinates**: `io.qrunio.qqq`. If you see a different GroupId,
+- **Group coordinates**: `com.kingsrook.qqq`. If you see a different GroupId,
   something’s wrong.
 - **Version management**: Use `versions-maven-plugin` in CI to set versions
   automatically.
