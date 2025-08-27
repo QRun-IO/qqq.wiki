@@ -105,4 +105,4 @@ Add new server types, protocol support, or integration layers by implementing mi
 
 ---
 
-*For detailed module information, see [Core Modules](Core-Modules). For development workflow, see [Building Locally](Building-Locally).*
+*For detailed module information, see [Core Modules](Core-Modules). For development workflow, see [Building Locally](Building-Locally). For API details, see [Public API Overview](Public-API-Overview).*

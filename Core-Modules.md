@@ -249,4 +249,4 @@ graph TB
 
 ---
 
-*For architecture details, see [High-Level Architecture](High-Level-Architecture). For development workflow, see [Building Locally](Building-Locally).*
+*For architecture details, see [High-Level Architecture](High-Level-Architecture). For development workflow, see [Building Locally](Building-Locally). For API details, see [Public API Overview](Public-API-Overview).*

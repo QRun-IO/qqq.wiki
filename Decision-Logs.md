@@ -8,6 +8,7 @@ QQQ uses Architecture Decision Records (ADRs) to document important technical de
 - [Team Roles](Team-Roles)
 - [Contribution Guidelines](Contribution-Guidelines)
 - [Feature Development](Feature-Development)
+- [High-Level Architecture](High-Level-Architecture)
 
 ## What Are ADRs?
 
@@ -189,4 +190,4 @@ Maintain `docs/decisions/README.md` with:
 
 *ADRs help our small team stay aligned on important decisions. Keep them simple, current, and focused on why we made choices.*
 
-*For team collaboration, see [Team Roles](Team-Roles). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*
+*For team collaboration, see [Team Roles](Team-Roles). For contribution process, see [Contribution Guidelines](Contribution-Guidelines). For architecture details, see [High-Level Architecture](High-Level-Architecture).*

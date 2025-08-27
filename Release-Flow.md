@@ -8,6 +8,7 @@ QQQ's release process is fully automated through CircleCI, following GitFlow pri
 - [Branching & Versioning](Branching-and-Versioning)
 - [Team Roles](Team-Roles)
 - [Changelog & Tagging](Changelog-and-Tagging)
+- [Semantic Versioning Policy](Semantic-Versioning-Policy)
 
 ## Release Overview
 
@@ -274,4 +275,4 @@ git push origin hotfix/1.5.2
 
 *QQQ's release process balances automation with team control. Let CI/CD handle the mechanics while the team focuses on quality and user experience.*
 
-*For versioning details, see [Branching & Versioning](Branching-and-Versioning). For team process, see [Team Roles](Team-Roles).*
+*For versioning details, see [Branching & Versioning](Branching-and-Versioning). For team process, see [Team Roles](Team-Roles). For versioning policy, see [Semantic Versioning Policy](Semantic-Versioning-Policy).*

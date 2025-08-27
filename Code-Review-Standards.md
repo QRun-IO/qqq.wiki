@@ -2,6 +2,14 @@
 
 QQQ enforces strict code quality standards through automated tools and manual review. This document covers what reviewers expect and what authors must deliver.
 
+## Quick Links
+
+- [Home](Home)
+- [Developer Onboarding](Developer-Onboarding)
+- [Testing](Testing)
+- [Building Locally](Building-Locally)
+- [Contribution Guidelines](Contribution-Guidelines)
+
 ## Quality Gates
 
 ### **Automated Enforcement**
@@ -102,288 +110,192 @@ import java.util.*;
 import com.kingsrook.qqq.backend.core.*;
 ```
 
-**Import Rules:**
-- **No wildcard imports** (`import java.util.*`)
-- **Static imports** for common utilities (logPair, assert methods)
-- **Qualified references** for specialized utilities
-- **Custom import order**: javax → java → third-party → static
-
 ## QQQ-Specific Standards
 
 ### **Metadata Producers**
-QQQ requires metadata objects to be defined in dedicated producer classes:
+When creating metadata producers:
 
 ```java
-// ✅ CORRECT - Single responsibility metadata producer
-public class OrderTableMetaDataProducer implements MetaDataProducerInterface
+// ✅ CORRECT - Proper metadata producer
+public class OrderMetaDataProducer implements MetaDataProducerInterface
 {
-   public static final String NAME = "order";
+   private static final QLogger LOG = QLogger.getLogger(OrderMetaDataProducer.class);
 
    @Override
-   public QTableMetaData produce(QInstance qInstance) throws QException
+   public void produce(QInstance instance) throws QException
    {
-      return QTableMetaData.newForEntity(OrderRecordEntity.class)
-         .withBackendDetails(new RDBMSTableBackendDetails()
-            .withTableName("orders"));
+      LOG.info("Producing order metadata");
+      // Implementation
+   }
+
+   @Override
+   public int getSortOrder()
+   {
+      return 100; // Order of execution
    }
 }
-
-// ❌ WRONG - Mixed metadata in one class
-public class CoreMetaDataProducer
-{
-   public QTableMetaData defineOrderTable() { /* ... */ }
-   public QTableMetaData defineCustomerTable() { /* ... */ }
-   public QProcessMetaData defineOrderProcess() { /* ... */ }
-}
 ```
-
-**Metadata Rules:**
-- **One class per metadata object**
-- **Implement MetaDataProducerInterface**
-- **Use annotation-based approach when possible**
-- **Follow naming convention**: `{ObjectName}{Type}MetaDataProducer`
 
 ### **Record Entities**
-QQQ requires entity classes for database tables:
+For new data models:
 
 ```java
-// ✅ CORRECT - Complete record entity
-@Entity
-@Table(name = "orders")
-public class OrderRecordEntity extends AbstractRecordEntity
+// ✅ CORRECT - QQQ record entity
+public record OrderRecord(
+   String id,
+   String customerId,
+   LocalDateTime orderDate,
+   BigDecimal totalAmount,
+   String status
+) implements QRecord
 {
-   public static final String TABLE_NAME = "orders";
-
-   @Column(name = "order_id")
-   private Integer orderId;
-
-   @Column(name = "customer_id")
-   private Integer customerId;
-
-   @Column(name = "order_date")
-   private LocalDateTime orderDate;
-
-   // Getters, setters, equals, hashCode, toString
+   // Validation logic if needed
 }
-
-// ❌ WRONG - Missing entity class
-// Table defined only in metadata, no compile-time validation
 ```
 
-**Entity Rules:**
-- **Create for all tables** in QQQ core, apps, and qbits
-- **Use @QMetaDataProducingEntity** annotation when possible
-- **Include TABLE_NAME constant**
-- **Proper JPA annotations and validation**
-
 ### **Logging Standards**
-QQQ uses structured logging with QLogger:
+Use QQQ's structured logging:
 
 ```java
-// ✅ CORRECT - Structured logging with LogPair
-private static final QLogger LOG = QLogger.getLogger(OrderService.class);
+// ✅ CORRECT - Structured logging with QLogger
+private static final QLogger LOG = QLogger.getLogger(MyClass.class);
 
 public void processOrder(Order order)
 {
-   LOG.info("Processing order", logPair("orderId", order.getOrderId()));
+   LOG.info("Processing order", "orderId", order.getId(), "customerId", order.getCustomerId());
    
    try
    {
-      // process order
-      LOG.info("Order processed successfully", 
-         logPair("orderId", order.getOrderId()),
-         logPair("status", "completed"));
+      // Processing logic
+      LOG.debug("Order processed successfully", "orderId", order.getId());
    }
    catch (Exception e)
    {
-      LOG.error("Failed to process order", 
-         logPair("orderId", order.getOrderId()),
-         logPair("error", e.getMessage()), e);
+      LOG.error("Failed to process order", "orderId", order.getId(), "error", e.getMessage());
+      throw new QException("Order processing failed", e);
    }
 }
-
-// ❌ WRONG - Poor logging practices
-public void processOrder(Order order)
-{
-   System.out.println("Processing order: " + order.getOrderId());
-   // process order
-   System.out.println("Order processed");
-}
 ```
-
-**Logging Rules:**
-- **Use QLogger** (not System.out/err)
-- **Structured logging** with LogPair objects
-- **Appropriate log levels** (debug, info, warn, error)
-- **Include context** (IDs, status, error details)
-- **Exception logging** with stack traces
 
 ## Comment Standards
 
-### **Javadoc Comments**
-QQQ requires comprehensive Javadoc:
+### **Javadoc Requirements**
+Public methods must have Javadoc:
 
 ```java
-// ✅ CORRECT - Complete Javadoc
+/**
+ * Processes an order and updates inventory.
+ *
+ * @param order The order to process
+ * @param context The QQQ execution context
+ * @return Processing result with status and details
+ * @throws QException if processing fails
+ */
+public OrderProcessingResult processOrder(Order order, QContext context) throws QException
+{
+   // Implementation
+}
+```
+
+### **Flower Box Comments**
+Use flower box comments for complex logic:
+
+```java
 /*******************************************************************************
- ** Service for processing customer orders
+ ** Validates the order against business rules
  ** 
- ** Handles order validation, processing, and status updates.
- ** Supports both synchronous and asynchronous processing modes.
+ ** This method performs several validation checks:
+ ** 1. Customer credit limit
+ ** 2. Inventory availability
+ ** 3. Business rule compliance
+ ** 
+ ** @param order Order to validate
+ ** @return Validation result with any errors
  *******************************************************************************/
-public class OrderService
+private ValidationResult validateOrder(Order order)
 {
-   /*******************************************************************************
-    ** Processes a customer order
-    ** 
-    ** @param order The order to process
-    ** @return Processing result with status and details
-    ** @throws QException if processing fails
-    *******************************************************************************/
-   public OrderResult processOrder(Order order) throws QException
-   {
-      // implementation
-   }
-}
-
-// ❌ WRONG - Missing or incomplete Javadoc
-public class OrderService
-{
-   public OrderResult processOrder(Order order) throws QException
-   {
-      // implementation
-   }
+   // Complex validation logic
 }
 ```
-
-### **Inline Comments**
-QQQ uses "flower box" comments for complex logic:
-
-```java
-// ✅ CORRECT - Flower box comment
-///////////////////////////////////////////////////////////////////////////////
-// preload all data that will be needed for optimizations. note - if we ever //
-// "optimize" this to only load the ones needed ("on this page"), we'd then  //
-// need to re-fetch/update/clear/etc something                               //
-///////////////////////////////////////////////////////////////////////////////
-preloadOrderData(runBackendStepInput);
-
-// ❌ WRONG - Poor comment style
-// preload data for optimizations
-preloadOrderData(runBackendStepInput);
-```
-
-**Comment Rules:**
-- **Javadoc on all public methods and classes**
-- **Flower box comments** for complex logic sections
-- **Use Kingsrook Commentator plugin** for consistent formatting
-- **Explain why, not what** (unless what isn't clear)
-- **No zombie code** (commented-out code)
 
 ## Testing Standards
 
 ### **Coverage Requirements**
-QQQ enforces strict test coverage:
-
-```bash
-# Coverage thresholds (build fails if not met)
-coverage.instructionCoveredRatioMinimum=0.80  # 80% minimum
-coverage.classCoveredRatioMinimum=0.95        # 95% minimum
-```
-
-**Testing Rules:**
-- **Unit tests** for all new functionality
-- **Integration tests** for complex workflows
-- **Test output** captured in files (not console)
-- **Mock external dependencies**
-- **Test both success and failure cases
+- **Instructions**: 80% minimum
+- **Classes**: 95% minimum
+- **Build fails** if coverage drops below thresholds
 
 ### **Test Structure**
+Follow QQQ's testing patterns:
+
 ```java
-// ✅ CORRECT - Well-structured test
-@Test
-void testProcessOrder_Success()
+// ✅ CORRECT - Extending QQQ's BaseTest
+public class OrderActionTest extends BaseTest
 {
-   // Arrange
-   Order order = createTestOrder();
-   OrderService service = new OrderService();
-
-   // Act
-   OrderResult result = service.processOrder(order);
-
-   // Assert
-   assertThat(result.getStatus()).isEqualTo("PROCESSED");
-   assertThat(result.getOrderId()).isEqualTo(order.getOrderId());
-}
-
-// ❌ WRONG - Poor test structure
-@Test
-void testProcessOrder()
-{
-   Order order = createTestOrder();
-   OrderService service = new OrderService();
-   OrderResult result = service.processOrder(order);
-   assertThat(result.getStatus()).isEqualTo("PROCESSED");
+   @Test
+   void testOrderProcessing()
+   {
+      // BaseTest provides QContext and test setup
+      Order order = createTestOrder();
+      OrderAction action = new OrderAction();
+      
+      OrderProcessingResult result = action.execute(order);
+      
+      assertThat(result.getStatus()).isEqualTo("SUCCESS");
+   }
 }
 ```
 
-## Code Review Checklist
+## Pre-PR Checklist
 
-### **Before Submitting PR**
-- [ ] **Checkstyle passes** (`mvn checkstyle:check`)
-- [ ] **Tests pass** with coverage (`mvn test`)
-- [ ] **Build succeeds** (`mvn clean install`)
-- [ ] **Copyright headers** present on all Java files
-- [ ] **Javadoc complete** on public methods/classes
-- [ ] **No zombie code** (commented-out code)
-- [ ] **Appropriate logging** (no System.out/err)
-- **Commit message** follows conventional commits
+### **Before Submitting**
+- [ ] **Code Style**: Checkstyle passes locally
+- [ ] **Tests**: All tests pass with coverage
+- [ ] **Build**: Full build succeeds
+- [ ] **Documentation**: Javadoc on public methods
+- [ ] **Copyright**: Kingsrook headers on new files
 
-### **Reviewer Checklist**
-- [ ] **Code style** follows QQQ standards
-- [ ] **Naming conventions** properly applied
-- [ ] **QQQ patterns** used correctly (metadata producers, entities)
-- [ ] **Error handling** appropriate and logged
-- [ ] **Tests adequate** for new functionality
-- [ ] **Documentation** clear and complete
-- [ ] **Performance** considerations addressed
-- [ ] **Security** implications considered
+### **Self-Review**
+- [ ] **Read your code** as if you're reviewing it
+- [ ] **Check for obvious issues** before submitting
+- [ ] **Verify naming** follows QQQ conventions
+- [ ] **Test edge cases** and error conditions
+
+## Reviewer Checklist
+
+### **What to Look For**
+- **Code Style**: Follows QQQ formatting rules
+- **Naming**: Clear, descriptive names
+- **Documentation**: Javadoc on public APIs
+- **Testing**: Adequate test coverage
+- **Performance**: No obvious inefficiencies
+- **Security**: No obvious vulnerabilities
 
 ### **Common Issues to Flag**
-```java
-// ❌ FLAG THESE - Common problems
-public class BadExample
-{
-   private String name;  // Missing Javadoc
-   
-   public void doSomething()  // Wrong brace style
-   {
-      if (condition) {  // Wrong indentation
-         // code
-      }
-   }
-   
-   // System.out.println("debug");  // Wrong logging
-   
-   // old code that might be useful later  // Zombie code
-}
-```
+- **Missing Javadoc** on public methods
+- **Inconsistent formatting** (indentation, braces)
+- **Poor naming** (abbreviations, unclear names)
+- **Missing tests** for new functionality
+- **Code duplication** that could be extracted
+- **Complex methods** that could be simplified
 
 ## IDE Setup
 
 ### **IntelliJ Configuration**
 QQQ provides IDE configuration files:
 
-1. **Import Code Style**: `qqq-dev-tools/intellij/Kingsrook_Code_Style.xml`
-2. **Import Copyright**: `qqq-dev-tools/intellij/Kingsrook_Copyright_Profile.xml`
-3. **Install Plugin**: [Kingsrook Commentator](https://plugins.jetbrains.com/plugin/19325-kingsrook-commentator)
+1. **Code Style**: Import `Kingsrook_Code_Style.xml`
+2. **Copyright**: Import `Kingsrook_Copyright_Profile.xml`
+3. **Live Templates**: Install QQQ-specific templates
+4. **Plugin**: Install Kingsrook Commentator Plugin
 
-### **Auto-Formatting**
-Enable automatic formatting:
-- **Actions on Save** → **Reformat Code** (for Java files)
-- **Checkstyle integration** for real-time feedback
-- **Copyright header** auto-insertion
+### **Checkstyle Integration**
+- **Plugin**: Checkstyle-IDEA plugin
+- **Configuration**: Use `qqq/checkstyle/config.xml`
+- **Real-time**: Checkstyle runs as you type
 
 ---
 
-*QQQ's code review standards ensure consistent, maintainable code. Follow these standards to make your PRs merge quickly and your code last.*
+*QQQ's code review standards ensure consistent quality and maintainability. Follow these guidelines to make your contributions successful.*
+
+*For development setup, see [Developer Onboarding](Developer-Onboarding). For testing requirements, see [Testing](Testing). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*

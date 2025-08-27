@@ -8,6 +8,7 @@ QQQ uses Conventional Commits and automated GitHub releases to maintain clear ch
 - [Release Flow](Release-Flow)
 - [Semantic Versioning Policy](Semantic-Versioning-Policy)
 - [Branching & Versioning](Branching-and-Versioning)
+- [Contribution Guidelines](Contribution-Guidelines)
 
 ## Conventional Commits
 
@@ -325,4 +326,4 @@ git push origin v1.5.0
 
 *Good changelogs and tagging help users understand what changed and why. Follow conventions consistently and keep documentation current.*
 
-*For release workflow, see [Release Flow](Release-Flow). For versioning policy, see [Semantic Versioning Policy](Semantic-Versioning-Policy).*
+*For release workflow, see [Release Flow](Release-Flow). For versioning policy, see [Semantic Versioning Policy](Semantic-Versioning-Policy). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*

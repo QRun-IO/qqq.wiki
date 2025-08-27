@@ -307,4 +307,4 @@ public void testNewModuleIntegration()
 
 ---
 
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For testing strategy, see [Testing](Testing).*
+*For development setup, see [Developer Onboarding](Developer-Onboarding). For testing strategy, see [Testing](Testing). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*

@@ -9,6 +9,7 @@ QQQ welcomes contributions from the community! This guide covers the complete pr
 - [Code Review Standards](Code-Review-Standards)
 - [Branching and Versioning](Branching-and-Versioning)
 - [Testing](Testing)
+- [Team Roles](Team-Roles)
 
 ## Contribution Types
 
@@ -154,7 +155,7 @@ Submit your contribution:
 ```bash
 # Commit your changes
 git add .
-git commit -m "feat: add new streaming action capability
+git commit -m "feat(core): add new streaming action capability
 
 - Implements StreamingAction for data stream processing
 - Adds QStreamingMetaData for configuration
@@ -297,4 +298,4 @@ Contributors are recognized:
 
 ---
 
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards).*
+*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards). For team collaboration, see [Team Roles](Team-Roles).*

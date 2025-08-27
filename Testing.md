@@ -325,4 +325,4 @@ ls -la target/surefire-reports/
 
 ---
 
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards).*
+*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards). For build process, see [Building Locally](Building-Locally).*

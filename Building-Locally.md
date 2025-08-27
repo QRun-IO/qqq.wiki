@@ -215,4 +215,4 @@ mvn clean install -o
 
 ---
 
-*For module details, see [Core Modules](Core-Modules). For development setup, see [Developer Onboarding](Developer-Onboarding).*
+*For module details, see [Core Modules](Core-Modules). For development setup, see [Developer Onboarding](Developer-Onboarding). For testing requirements, see [Testing](Testing).*

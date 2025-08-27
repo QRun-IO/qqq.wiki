@@ -229,6 +229,15 @@ mvn jacoco:report
 
 ### **4. Submit Pull Request**
 ```bash
+# Commit your changes
+git add .
+git commit -m "feat(core): add new streaming action capability
+
+- Implements StreamingAction for data stream processing
+- Adds QStreamingMetaData for configuration
+- Includes comprehensive test coverage
+- Updates documentation with usage examples"
+
 # Push your branch
 git push origin feature/your-feature-name
 
@@ -312,4 +321,4 @@ update-all-qqq-deps.sh --help
 
 ---
 
-*For build details, see [Building Locally](Building-Locally). For code standards, see [Code Review Standards](Code-Review-Standards).*
+*For build details, see [Building Locally](Building-Locally). For code standards, see [Code Review Standards](Code-Review-Standards). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*
