@@ -1,53 +1,51 @@
-# qqq Wiki
+# QQQ Wiki
 
-* [Home](Home)
+* [🏠 Home](Home)
 
-## Getting Started
+## 🚀 Getting Started
 
-* [Building Locally](Building-Locally)
-* [Running the Server](Running-the-Server)
-* [Developer Onboarding](Developer-Onboarding)
+* [🔧 Building Locally](Building-Locally)
+* [👨‍💻 Developer Onboarding](Developer-Onboarding)
 
-## Architecture
+## 🏗️ Architecture & Design
 
-* [High-Level Architecture](High-Level-Architecture)
-* [Core Modules](Core-Modules)
-* [Design Principles](Design-Principles)
+* [🏗️ High-Level Architecture](High-Level-Architecture)
+* [📦 Core Modules](Core-Modules)
 
-## Development Workflow
+## 🔧 Development Workflow
 
-* [Branching & Versioning](Branching-and-Versioning)
-* [Feature Development](Feature-Development)
-* [Code Review Standards](Code-Review-Standards)
-* [Testing](Testing)
+* [🌿 Branching & Versioning](Branching-and-Versioning)
+* [🚀 Feature Development](Feature-Development)
+* [🔍 Code Review Standards](Code-Review-Standards)
+* [🧪 Testing](Testing)
 
-## Release Management
+## 📋 Release Management
 
-* [Release Flow](Release-Flow)
-* [Semantic Versioning Policy](Semantic-Versioning-Policy)
-* [Deprecation Policy](Deprecation-Policy)
-* [Changelog & Tagging](Changelog-and-Tagging)
+* [🚀 Release Flow](Release-Flow)
+* [🏷️ Semantic Versioning Policy](Semantic-Versioning-Policy)
+* [📝 Changelog & Tagging](Changelog-and-Tagging)
+* [⚠️ Deprecation Policy](Deprecation-Policy)
 
-## Operations
+## 🤝 Contributing & Community
 
-* [Deployment Guides](Deployment-Guides)
-* [Monitoring & Logging](Monitoring-and-Logging)
-* [Backup & Restore](Backup-and-Restore)
+* [📖 Contribution Guidelines](Contribution-Guidelines)
+* [👥 Team Roles](Team-Roles)
+* [📝 Decision Logs](Decision-Logs)
 
-## API & Integrations
+## 🔌 API & Integration
 
-* [Public API Overview](Public-API-Overview)
-* [Client SDK Usage](Client-SDK-Usage)
-* [Compatibility Matrix](Compatibility-Matrix)
+* [🌐 Public API Overview](Public-API-Overview)
+* [🔧 Compatibility Matrix](Compatibility-Matrix)
 
-## Governance
+## ❓ Help & Troubleshooting
 
-* [Decision Logs](Decision-Logs)
-* [Contribution Guidelines](Contribution-Guidelines)
-* [Team Roles](Team-Roles)
+* [❓ FAQ](FAQ)
+* [🚨 Common Errors](Common-Errors)
 
-## FAQ / Troubleshooting
+---
 
-* [FAQ](FAQ)
-* [Common Errors](Common-Errors)
-* [Maven Snapshot vs INT Builds](Maven-Snapshot-vs-INT-Builds)
+## 📚 External Resources
+
+* [🐙 GitHub Repository](https://github.com/Kingsrook/qqq)
+* [📦 Maven Central](https://central.sonatype.com/namespace/com.kingsrook.qqq)
+* [🏢 Kingsrook Website](https://qrun.io)
