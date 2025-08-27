@@ -100,74 +100,55 @@ mvn clean install
 # - qqq-bom
 ```
 
-**Expected Output:**
-- **Checkstyle**: Passes with Kingsrook rules
-- **Tests**: All pass with coverage thresholds (80% instructions, 95% classes)
-- **Build**: Successful compilation and packaging
-
-### **Verify Build Artifacts**
+### **Verify Build Success**
 ```bash
-# Check generated artifacts
-ls -la target/
-# Should see: qqq-parent-project-0.26.1-SNAPSHOT.pom
+# Check for successful build
+echo $?  # Should be 0
 
-# Check module builds
-ls -la qqq-backend-core/target/
-ls -la qqq-middleware-javalin/target/
+# Verify artifacts created
+ls -la target/qqq-*.jar
+
+# Check test results
+ls -la target/surefire-reports/
 ```
 
 ## Development Workflow
 
 ### **Understanding QQQ Structure**
-QQQ is a multi-module Maven project:
+QQQ is organized as a multi-module Maven project:
 
-```bash
-# View all modules
-cat qqq-dev-tools/MODULE_LIST
-
-# Current snapshot version
-cat qqq-dev-tools/CURRENT-SNAPSHOT-VERSION
-```
-
-**Module Categories:**
-- **Backend**: Core framework, modules (RDBMS, MongoDB, Filesystem)
-- **Middleware**: Javalin (HTTP), PicoCLI (CLI), Lambda, Slack
-- **Frontend**: React + TypeScript dashboard
-- **Support**: Language support, utilities, dev tools
+- **`qqq-backend-core`**: Core framework (actions, models, processes)
+- **`qqq-backend-module-*`**: Specialized backend modules
+- **`qqq-middleware-*`**: Integration and server modules
+- **`qqq-frontend-*`**: React dashboard framework
 
 ### **Working with Dependencies**
-QQQ modules depend on each other. When developing:
+QQQ modules have interdependencies managed by Maven:
 
-```bash
-# Update all QQQ dependencies to latest snapshots
-update-all-qqq-deps.sh
-
-# Update specific module dependency
-update-dep.sh qqq-backend-core 0.26.1-SNAPSHOT
-
-# Quick dependency management
-quick-deps.sh
-```
-
-**Dependency Flow:**
-1. **Core changes** → Update core module version
-2. **Module changes** → Update module version  
-3. **Dependent modules** → Update to use new versions
-4. **Commit** version changes together
-
-### **Development Commands**
 ```bash
 # Build specific module
 mvn clean install -pl qqq-backend-core
 
-# Run tests with coverage
-mvn test jacoco:report
+# Build module and dependencies
+mvn clean install -pl qqq-backend-module-rdbms -am
+
+# Update all QQQ dependencies
+update-all-qqq-deps.sh
+```
+
+### **Common Development Commands**
+```bash
+# Run tests for specific module
+mvn test -pl qqq-backend-core
 
 # Check code style
 mvn checkstyle:check
 
+# Generate coverage report
+mvn jacoco:report
+
 # Build with sample project
-mvn clean install -PwithSample
+mvn clean install -P withSample
 ```
 
 ## Code Quality Standards
@@ -326,15 +307,9 @@ update-all-qqq-deps.sh --help
 ### **Learning Path**
 1. **Core Concepts**: Understand QInstance, QContext, Actions
 2. **Module System**: Learn how backend modules integrate
-3. **Middleware**: Explore Javalin and PicoCLI implementations
-4. **Frontend**: Understand React dashboard architecture
-
-### **Advanced Topics**
-- **Custom Backend Modules**: Implementing new storage backends
-- **Action Development**: Creating new business logic functions
-- **UI Components**: Building new dashboard widgets
-- **Performance Optimization**: Profiling and tuning
+3. **Development Workflow**: Master the contribution process
+4. **Advanced Topics**: Explore custom modules and extensions
 
 ---
 
-*You're now ready to contribute to QQQ framework development. Start small, ask questions, and follow the established patterns. Welcome to the team!*
+*For build details, see [Building Locally](Building-Locally). For code standards, see [Code Review Standards](Code-Review-Standards).*

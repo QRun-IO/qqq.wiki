@@ -49,38 +49,21 @@ graph TB
 
 ## Key Design Principles
 
-### 1. **Metadata-First**
+### **Metadata-First**
 Everything in QQQ is defined through metadata in the `QInstance`:
 - **Tables**: Data structure, relationships, validation rules
 - **Actions**: Business logic with Input/Output contracts
 - **Processes**: Multi-step workflows and automation
 - **UI**: Dashboard layouts, widgets, forms, navigation
 
-### 2. **Action-Based Architecture**
-Business logic lives in `AbstractQActionFunction` implementations:
-```java
-public class MyBusinessAction extends AbstractQActionFunction<MyInput, MyOutput> {
-    @Override
-    public MyOutput execute(MyInput input) throws QException {
-        // Your business logic here
-        return new MyOutput();
-    }
-}
-```
+### **Action-Based Architecture**
+Business logic lives in `AbstractQActionFunction` implementations that define Input/Output contracts and execute business logic.
 
-### 3. **Context Management**
-`QContext` provides thread-local state management:
-- **QInstance**: Current application metadata
-- **QSession**: User session and authentication
-- **Transactions**: Database transaction context
-- **Action Stack**: Call chain for debugging
+### **Context Management**
+`QContext` provides thread-local state management for QInstance, sessions, transactions, and action execution context.
 
-### 4. **Pluggable Backend Modules**
-Backend modules implement `QBackendModuleInterface`:
-- **RDBMS**: MySQL, PostgreSQL, SQL Server support
-- **Filesystem**: Local files, S3, cloud storage
-- **MongoDB**: Document database operations
-- **SQLite**: Embedded database support
+### **Pluggable Backend Modules**
+Backend modules implement `QBackendModuleInterface` to provide specialized data storage and processing capabilities.
 
 ## Data Flow
 
@@ -106,82 +89,20 @@ sequenceDiagram
     Javalin-->>Client: JSON/HTML
 ```
 
-### **Action Execution:**
-```mermaid
-flowchart TD
-    A[Context Setup<br/>QContext.init] --> B[Input Validation<br/>AbstractActionInput]
-    B --> C[Business Logic<br/>Your Action Code]
-    C --> D[Data Persistence<br/>Backend Module]
-    D --> E[Output Generation<br/>AbstractActionOutput]
-```
-
-## Module Architecture
-
-### **Backend Core (`qqq-backend-core`)**
-- **Models**: Data structures and metadata
-- **Actions**: Business logic framework
-- **Context**: Thread-local state management
-- **Scheduler**: Job scheduling and automation
-- **Logging**: Structured logging system
-
-### **Backend Modules**
-Each module provides specialized data operations:
-- **RDBMS**: SQL queries, transactions, connection pooling
-- **Filesystem**: File operations, S3 integration, path management
-- **MongoDB**: Document operations, aggregation pipelines
-- **SQLite**: Embedded database operations
-
-### **Middleware (`qqq-middleware-*`)**
-- **Javalin**: HTTP server with REST API endpoints
-- **PicoCLI**: Command-line interface framework
-- **Lambda**: AWS Lambda function support
-- **Slack**: Slack bot integration
-
-### **Frontend (`qqq-frontend-material-dashboard`)**
-- **React 18**: Modern UI framework
-- **TypeScript**: Type-safe development
-- **Material-UI**: Component library
-- **QQQ Integration**: Metadata-driven UI generation
-
 ## Extension Points
 
-### **Custom Backend Modules**
-Implement `QBackendModuleInterface`:
-```java
-public class MyCustomModule implements QBackendModuleInterface {
-    public String getBackendType() { return "my-custom"; }
-    // Implement required methods
-}
-```
+### **Backend Modules**
+Implement `QBackendModuleInterface` to add new storage backends or data processing engines.
 
-### **Custom Actions**
-Extend `AbstractQActionFunction`:
-```java
-public class MyCustomAction extends AbstractQActionFunction<MyInput, MyOutput> {
-    // Your business logic
-}
-```
+### **Actions**
+Extend `AbstractQActionFunction` to implement custom business logic with typed Input/Output contracts.
 
-### **Custom UI Components**
-Extend the React dashboard with custom widgets and forms.
+### **Metadata Producers**
+Implement `MetaDataProducerInterface` to define new metadata types and populate QInstance configurations.
 
-## Deployment Architecture
-
-### **Single JVM Deployment**
-- All components run in one JVM
-- Shared memory and context
-- Simple deployment model
-
-### **Distributed Deployment**
-- Backend modules can run separately
-- Middleware instances can scale horizontally
-- Shared database for state
-
-### **Cloud Deployment**
-- Lambda functions for serverless
-- S3 for file storage
-- RDS for managed databases
+### **Middleware**
+Add new server types, protocol support, or integration layers by implementing middleware interfaces.
 
 ---
 
-*This architecture gives you the flexibility to build complex applications through configuration while maintaining the power to extend with custom code when needed.*
+*For detailed module information, see [Core Modules](Core-Modules). For development workflow, see [Building Locally](Building-Locally).*

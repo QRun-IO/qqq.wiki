@@ -98,26 +98,28 @@ Test the RC build:
 
 **Testing Checklist:**
 - [ ] **Functionality**: All features work as expected
-- [ ] **Integration**: Works with existing systems
+- [ ] **Integration**: Modules work together properly
 - [ ] **Performance**: No regression in performance
-- [ ] **Documentation**: Examples and guides updated
-- [ ] **Breaking Changes**: Documented and communicated
+- [ ] **Documentation**: Release notes are accurate
 
 ### **Step 3: Iterate if Needed (Manual)**
-If issues found, fix on release branch:
+If issues found, fix and push updates:
 
 ```bash
 # Make fixes on release branch
-git checkout release/1.5.0
-# ... make changes ...
+git add .
 git commit -m "fix: resolve RC testing issues"
 git push origin release/1.5.0
+
+# CircleCI automatically creates RC.2
+# Version becomes 1.5.0-RC.2
 ```
 
-**What Happens:**
-- CircleCI automatically creates `1.5.0-RC.2`
-- New RC published to Maven Central
-- Repeat testing with new RC
+**Iteration Process:**
+- Fix issues on release branch
+- Push changes to trigger new RC
+- Test each RC version
+- Repeat until stable
 
 ### **Step 4: Finalize Release (Manual)**
 When RC is stable, merge to main:
@@ -125,83 +127,48 @@ When RC is stable, merge to main:
 ```bash
 # Merge release branch to main
 git checkout main
-git pull origin main
 git merge release/1.5.0
 git push origin main
 
-# Merge back to develop
-git checkout develop
-git pull origin develop
-git merge release/1.5.0
-git push origin develop
-
-# Clean up
+# Delete release branch
 git branch -d release/1.5.0
 git push origin --delete release/1.5.0
 ```
 
-**What Happens:**
-- CircleCI detects merge to `main`
-- Runs `production_release` workflow
-- Creates Git tag `v1.5.0`
-- Publishes `1.5.0` to Maven Central
-- Creates GitHub release automatically
+**What Happens Next:**
+- CircleCI runs `production_release` workflow
+- Creates final version `1.5.0`
+- Publishes to Maven Central releases
+- Creates GitHub release with changelog
+- Tags the release in Git
 
-### **Step 5: Post-Release (Manual)**
-After successful release:
+### **Step 5: Post-Release (Automatic)**
+CircleCI handles post-release tasks:
 
-```bash
-# Bump develop version (if not automatic)
-# CircleCI should handle this automatically
-# But verify: develop should now be 1.6.0-SNAPSHOT
-```
-
-**Verification:**
-- [ ] **Maven Central**: Artifacts published successfully
-- [ ] **GitHub Release**: Release notes and tags created
-- [ ] **Version Bump**: Develop branch incremented
-- [ ] **Documentation**: Updated with new version info
+- **Maven Central**: Artifacts published and indexed
+- **GitHub Release**: Release notes and downloads created
+- **Git Tags**: Version tags created and pushed
+- **Changelog**: Updated with release information
 
 ## Hotfix Workflow
 
 ### **Emergency Fixes**
-For urgent production issues:
+For critical issues in production:
 
 ```bash
 # Create hotfix branch from main
 git checkout main
 git pull origin main
 git checkout -b hotfix/1.5.1
-# ... make urgent fix ...
-git commit -m "fix: resolve critical production issue"
 git push origin hotfix/1.5.1
 ```
 
-**What Happens:**
-- CircleCI detects `hotfix/*` branch
-- Runs `hotfix_release` workflow
-- Creates version `1.5.1` (patch increment)
-- Publishes to Maven Central
-- Creates GitHub release
-
-### **Hotfix Release**
-```bash
-# Merge hotfix to main
-git checkout main
-git pull origin main
-git merge hotfix/1.5.1
-git push origin main
-
-# Merge hotfix to develop
-git checkout develop
-git pull origin develop
-git merge hotfix/1.5.1
-git push origin develop
-
-# Clean up
-git branch -d hotfix/1.5.1
-git push origin --delete hotfix/1.5.1
-```
+**Hotfix Process:**
+- Fix critical issue on hotfix branch
+- CircleCI automatically creates patch version
+- Test the hotfix thoroughly
+- Merge to main and develop branches
+- Delete hotfix branch
 
 ## Version Management
 
@@ -209,129 +176,102 @@ git push origin --delete hotfix/1.5.1
 CircleCI uses `calculate-version.sh` to determine versions:
 
 ```bash
-# Branch-specific versioning
-develop        → X.Y.Z-SNAPSHOT
-release/X.Y    → X.Y.0-RC.n (auto-increment)
-main           → X.Y.Z (stable)
-hotfix/*       → X.Y.(Z+1) (patch bump)
+# Branch-based versioning
+develop → X.Y.Z-SNAPSHOT
+release/X.Y → X.Y.0-RC.n
+main → X.Y.0
+hotfix/X.Y.Z → X.Y.(Z+1)
 ```
 
 ### **Version Bump Rules**
-- **After Release**: `develop` bumps to `X.(Y+1).0-SNAPSHOT`
-- **RC Increments**: Each push to `release/*` creates `RC.n+1`
-- **Hotfix Patches**: Each hotfix increments patch version
-- **Feature Branches**: Inherit version from `develop`
+- **SNAPSHOT**: Every push to develop
+- **RC**: Every push to release branch
+- **Production**: Merge to main
+- **Hotfix**: Every push to hotfix branch
 
 ### **Manual Version Override**
-If needed, manually set version:
+Override automatic versioning if needed:
 
 ```bash
-# Use Maven versions plugin
-mvn versions:set-property -Dproperty=revision -DnewVersion=1.5.0-RC.2
-
-# Or edit pom.xml directly
-<revision>1.5.0-RC.2</revision>
+# Set specific version in CircleCI
+# Environment variable: VERSION_OVERRIDE=1.5.0
 ```
 
 ## Quality Gates
 
 ### **Automated Checks**
-Every release must pass:
+CircleCI enforces quality standards:
 
-- [ ] **Build**: Maven compilation successful
-- [ ] **Tests**: All tests pass with coverage thresholds
-- [ ] **API Check**: Middleware API version compatibility
-- [ ] **Quality**: Checkstyle and other quality tools
-- [ ] **Integration**: Sample project builds successfully
+- **Build**: Maven compilation and packaging
+- **Tests**: All tests must pass
+- **Coverage**: 80% instruction, 95% class coverage
+- **Style**: Checkstyle validation
+- **Security**: Dependency vulnerability scanning
 
 ### **Manual Validation**
-Before finalizing release:
+Team members validate releases:
 
-- [ ] **RC Testing**: Thorough testing of release candidate
-- [ ] **Breaking Changes**: Documented and communicated
-- [ ] **Migration Guide**: Provided for breaking changes
-- [ ] **Release Notes**: Comprehensive change summary
-- [ ] **Team Approval**: At least one other team member approves
+- **Functionality**: Core features work correctly
+- **Integration**: Modules integrate properly
+- **Documentation**: Release notes are complete
+- **User Impact**: Breaking changes documented
 
 ## Release Communication
 
-### **Internal Team**
-- **Slack/Chat**: Quick release notifications
-- **GitHub Issues**: Link to release discussions
-- **Team Sync**: Brief release status updates
+### **Release Notes**
+Automatically generated from commits:
 
-### **External Users**
-- **GitHub Releases**: Automated release notes
-- **Maven Central**: Artifacts available immediately
-- **Documentation**: Wiki updated with new features
-- **Breaking Changes**: Clear migration instructions
+- **Conventional Commits**: Parse commit messages
+- **Breaking Changes**: Highlight user impact
+- **New Features**: Document additions
+- **Bug Fixes**: List resolved issues
+
+### **User Notification**
+Communicate releases to users:
+
+- **GitHub Releases**: Primary release information
+- **Maven Central**: Artifact availability
+- **Documentation**: Update relevant wiki pages
+- **Community**: Announce in appropriate channels
 
 ## Troubleshooting
 
 ### **Common Issues**
-
-#### **RC Not Publishing**
-```bash
-# Check CircleCI workflow
-# Verify branch naming: release/X.Y
-# Check for build failures
-# Ensure Maven credentials are configured
-```
-
-#### **Version Not Incrementing**
-```bash
-# Check calculate-version.sh output
-# Verify branch is recognized correctly
-# Check pom.xml revision property
-# Look for CI/CD errors
-```
-
-#### **Maven Central Issues**
-```bash
-# Verify credentials in CircleCI context
-# Check for network/authentication errors
-# Ensure GPG signing is working
-# Verify repository permissions
-```
+- **Build Failures**: Check CI logs for errors
+- **Version Conflicts**: Verify version calculation
+- **Publishing Failures**: Check Maven Central credentials
+- **Test Failures**: Review test output and coverage
 
 ### **Rollback Procedures**
-If release has issues:
+If release has critical issues:
 
 ```bash
-# 1. Revert main branch
-git checkout main
+# Revert to previous version
 git revert <release-commit>
 git push origin main
 
-# 2. Create new hotfix
+# Create emergency hotfix
 git checkout -b hotfix/1.5.2
-# ... fix the issue ...
-git commit -m "fix: resolve release issues"
+# Fix the issue
 git push origin hotfix/1.5.2
-
-# 3. Follow hotfix workflow
 ```
 
 ## Best Practices
 
 ### **Release Planning**
-- **Scope**: Keep releases focused and manageable
-- **Timing**: Regular release cadence (monthly recommended)
-- **Testing**: Thorough RC testing before final release
-- **Communication**: Clear release notes and breaking change notices
+- **Schedule releases** based on feature readiness
+- **Test thoroughly** before creating release branches
+- **Communicate changes** to users in advance
+- **Plan rollbacks** for critical issues
 
 ### **Branch Management**
-- **Cleanup**: Delete release branches after merge
-- **Naming**: Use consistent branch naming conventions
-- **History**: Keep clean, linear merge history
-- **Tags**: Let CI create tags automatically
-
-### **Quality Assurance**
-- **Automation**: Trust but verify CI/CD processes
-- **Testing**: Test RC builds in real environments
-- **Documentation**: Keep release notes current
-- **Monitoring**: Watch for post-release issues
+- **Keep branches short-lived** (days, not weeks)
+- **Clean up branches** after merge
+- **Use descriptive names** for release branches
+- **Coordinate with team** on release timing
 
 ---
 
-*QQQ's release process is designed for a small team with maximum automation. The key is creating release branches when ready, then letting CI/CD handle the rest.*
+*QQQ's release process balances automation with team control. Let CI/CD handle the mechanics while the team focuses on quality and user experience.*
+
+*For versioning details, see [Branching & Versioning](Branching-and-Versioning). For team process, see [Team Roles](Team-Roles).*

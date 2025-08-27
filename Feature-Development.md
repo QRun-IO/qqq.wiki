@@ -7,27 +7,6 @@ QQQ framework development is about extending the framework itself - adding new c
 ### **Core Framework Extensions**
 QQQ is designed to be extended at multiple levels:
 
-```java
-// Extending the core action framework
-public class CustomActionType extends AbstractQActionFunction<CustomInput, CustomOutput>
-{
-   // Your new action type implementation
-}
-
-// Adding new metadata types to QInstance
-public class CustomMetaData extends AbstractMetaData
-{
-   // New metadata type for the framework
-}
-
-// Extending the validation system
-public class CustomValidatorPlugin implements QInstanceValidatorPluginInterface<CustomMetaData>
-{
-   // New validation logic for the framework
-}
-```
-
-**Extension Points:**
 - **Core Actions**: New action types and execution patterns
 - **Metadata System**: New metadata types and relationships
 - **Validation Framework**: Custom validation rules and plugins
@@ -84,12 +63,6 @@ public class StreamingAction extends AbstractQActionFunction<StreamingInput, Str
       return processor.processStream(input.getDataStream());
    }
 }
-
-// ❌ WRONG - Not integrating with QQQ's action system
-public class StreamProcessor
-{
-   public void process(InputStream stream) { /* ... */ }
-}
 ```
 
 #### **New Metadata Types**
@@ -98,512 +71,240 @@ public class StreamProcessor
 public class QStreamingMetaData extends AbstractMetaData
 {
    private String streamType;
-   private Integer bufferSize;
-   private String compressionFormat;
+   private int bufferSize;
+   private boolean asyncProcessing;
    
-   // Getters, setters, validation
-}
-
-// Add to QInstance
-public class QInstance
-{
-   private Map<String, QStreamingMetaData> streamingConfigs = new LinkedHashMap<>();
-   
-   public void addStreamingConfig(QStreamingMetaData config)
-   {
-      streamingConfigs.put(config.getName(), config);
-   }
+   // Metadata for streaming configuration
 }
 ```
 
 #### **New Validation Plugins**
 ```java
-// ✅ CORRECT - Extending QQQ's validation framework
+// ✅ CORRECT - Extending QQQ's validation system
 public class StreamingValidatorPlugin implements QInstanceValidatorPluginInterface<QStreamingMetaData>
 {
    @Override
-   public void validate(QStreamingMetaData metadata) throws QInstanceValidationException
+   public void validate(QStreamingMetaData metadata) throws QException
    {
+      // Validate streaming configuration
       if (metadata.getBufferSize() <= 0)
       {
-         throw new QInstanceValidationException("Buffer size must be positive");
-      }
-      
-      if (metadata.getStreamType() == null)
-      {
-         throw new QInstanceValidationException("Stream type is required");
+         throw new QException("Buffer size must be positive");
       }
    }
 }
 ```
 
 ### **3. Backend Module Extensions**
-Adding new storage and data processing capabilities:
+Adding new storage backends and data processing engines:
 
 #### **New Storage Backend**
 ```java
 // ✅ CORRECT - New QQQ backend module
 public class RedisBackendModule implements QBackendModuleInterface
 {
-   static
-   {
-      QBackendModuleDispatcher.registerBackendModule(new RedisBackendModule());
-   }
-
    @Override
    public String getBackendType()
    {
       return "redis";
    }
-
+   
    @Override
    public Class<? extends QBackendMetaData> getBackendMetaDataClass()
    {
       return RedisBackendMetaData.class;
    }
-
-   @Override
-   public QueryInterface getQueryInterface()
-   {
-      return new RedisQueryAction();
-   }
-
-   @Override
-   public InsertInterface getInsertInterface()
-   {
-      return new RedisInsertAction();
-   }
-
-   // Implement other required interfaces...
-}
-
-// Required metadata classes
-public class RedisBackendMetaData extends QBackendMetaData
-{
-   private String host;
-   private Integer port;
-   private String password;
-   private Integer database;
-}
-
-public class RedisTableBackendDetails extends QTableBackendDetails
-{
-   private String keyPrefix;
-   private String dataType; // string, hash, list, set, zset
-   private Integer ttlSeconds;
+   
+   // Implement required interfaces
 }
 ```
 
 #### **New Data Processing Engine**
 ```java
-// ✅ CORRECT - Extending QQQ's data processing capabilities
+// ✅ CORRECT - New QQQ processing capability
 public class GraphQLBackendModule implements QBackendModuleInterface
 {
-   static
-   {
-      QBackendModuleDispatcher.registerBackendModule(new GraphQLBackendModule());
-   }
-
    @Override
    public String getBackendType()
    {
       return "graphql";
    }
-
-   @Override
-   public QueryInterface getQueryInterface()
-   {
-      return new GraphQLQueryAction();
-   }
-
-   // GraphQL-specific metadata
-   @Override
-   public Class<? extends QBackendMetaData> getBackendMetaDataClass()
-   {
-      return GraphQLBackendMetaData.class;
-   }
+   
+   // GraphQL-specific implementation
 }
 ```
 
 ### **4. Middleware Extensions**
-Adding new server types and communication protocols:
+Adding new server types and protocol support:
 
 #### **New HTTP Server Type**
 ```java
 // ✅ CORRECT - New QQQ middleware type
-public class QuarkusMiddlewareModule implements QMiddlewareModuleInterface
+public class QuarkusMiddlewareModule implements QMiddlewareInterface
 {
-   static
-   {
-      QMiddlewareModuleDispatcher.registerMiddlewareModule(new QuarkusMiddlewareModule());
-   }
-
    @Override
-   public String getMiddlewareType()
+   public void start(QInstance instance)
    {
-      return "quarkus";
+      // Start Quarkus server with QQQ integration
    }
-
+   
    @Override
-   public QServer startServer(QInstance qInstance) throws QException
+   public void stop()
    {
-      QuarkusServer server = new QuarkusServer();
-      server.configure(qInstance);
-      server.start();
-      return server;
+      // Stop Quarkus server
    }
-}
-
-// Required interface
-public interface QMiddlewareModuleInterface
-{
-   String getMiddlewareType();
-   QServer startServer(QInstance qInstance) throws QException;
 }
 ```
 
 #### **New Protocol Support**
 ```java
-// ✅ CORRECT - Adding gRPC support to QQQ
-public class GrpcMiddlewareModule implements QMiddlewareModuleInterface
+// ✅ CORRECT - New QQQ protocol support
+public class GrpcMiddlewareModule implements QMiddlewareInterface
 {
    @Override
-   public String getMiddlewareType()
+   public void start(QInstance instance)
    {
-      return "grpc";
-   }
-
-   @Override
-   public QServer startServer(QInstance qInstance) throws QException
-   {
-      GrpcServer server = new GrpcServer();
-      server.registerServices(qInstance);
-      server.start();
-      return server;
+      // Start gRPC server with QQQ action exposure
    }
 }
 ```
 
 ### **5. Frontend Framework Extensions**
-Adding new UI capabilities to QQQ's dashboard:
+Adding new UI framework capabilities:
 
 #### **New Widget Framework**
 ```java
-// ✅ CORRECT - Extending QQQ's UI system
+// ✅ CORRECT - New QQQ frontend capability
 public class ChartWidgetFramework implements QWidgetFrameworkInterface
 {
    @Override
-   public String getFrameworkType()
+   public QWidget createWidget(QWidgetMetaData metadata)
    {
-      return "charts";
-   }
-
-   @Override
-   public List<QWidgetMetaData> getAvailableWidgets()
-   {
-      return Arrays.asList(
-         new BarChartWidgetMetaData(),
-         new LineChartWidgetMetaData(),
-         new PieChartWidgetMetaData()
-      );
-   }
-
-   @Override
-   public QWidgetRenderer getRenderer(String widgetType)
-   {
-      switch (widgetType)
-      {
-         case "barChart": return new BarChartRenderer();
-         case "lineChart": return new LineChartRenderer();
-         case "pieChart": return new PieChartRenderer();
-         default: throw new IllegalArgumentException("Unknown widget type: " + widgetType);
-      }
+      // Create chart widget based on metadata
+      return new ChartWidget(metadata);
    }
 }
 ```
 
 #### **New Form Components**
 ```java
-// ✅ CORRECT - New form input types for QQQ
-public class RichTextEditorWidget implements QFormWidgetInterface
+// ✅ CORRECT - New QQQ UI component
+public class RichTextEditorWidget extends QWidget
 {
    @Override
-   public String getWidgetType()
+   public void render(QWidgetContext context)
    {
-      return "richTextEditor";
-   }
-
-   @Override
-   public String getComponentName()
-   {
-      return "RichTextEditor";
-   }
-
-   @Override
-   public Map<String, Object> getDefaultProps()
-   {
-      return Map.of(
-         "toolbar", "full",
-         "height", 300,
-         "placeholder", "Enter rich text content..."
-      );
+      // Render rich text editor with QQQ integration
    }
 }
 ```
 
 ## Integration and Registration
 
-### **Framework Integration**
-Connect your extensions to QQQ's core systems:
+### **Module Registration**
+New modules must register themselves with QQQ:
 
 ```java
-// Register new metadata types
-public class QInstance
+// ✅ CORRECT - Self-registering module
+public class MyNewModule implements QBackendModuleInterface
 {
-   // Add your new metadata collections
-   private Map<String, QStreamingMetaData> streamingConfigs = new LinkedHashMap<>();
-   private Map<String, QGraphQLMetaData> graphqlConfigs = new LinkedHashMap<>();
-   
-   // Add registration methods
-   public void addStreamingConfig(QStreamingMetaData config)
-   {
-      streamingConfigs.put(config.getName(), config);
-   }
-   
-   public void addGraphQLConfig(QGraphQLMetaData config)
-   {
-      graphqlConfigs.put(config.getName(), config);
-   }
-}
-
-// Register new action types
-public class ActionRegistry
-{
-   private static final Map<String, Class<? extends AbstractQActionFunction>> actionTypes = new HashMap<>();
-   
    static
    {
-      // Register your new action types
-      actionTypes.put("streaming", StreamingAction.class);
-      actionTypes.put("graphql", GraphQLAction.class);
+      // Register with QQQ's module system
+      QBackendModuleDispatcher.register(new MyNewModule());
    }
+   
+   // Implementation...
 }
 ```
 
-### **Module Registration**
-Add your new modules to QQQ's module system:
+### **Metadata Integration**
+New metadata types must integrate with QQQ's metadata system:
 
-```bash
-# Update central module list
-echo "qqq-backend-module-redis" >> qqq-dev-tools/MODULE_LIST
-echo "qqq-middleware-quarkus" >> qqq-dev-tools/MODULE_LIST
-
-# Update parent pom.xml
-# Add to <modules> section:
-# <module>qqq-backend-module-redis</module>
-# <module>qqq-middleware-quarkus</module>
+```java
+// ✅ CORRECT - Metadata producer for new types
+public class MyMetaDataProducer implements MetaDataProducerInterface
+{
+   @Override
+   public void produce(QInstance instance)
+   {
+      // Add new metadata to QInstance
+      instance.addMetaData(new MyMetaData());
+   }
+}
 ```
 
 ## Testing Framework Extensions
 
-### **Testing New Capabilities**
-QQQ requires comprehensive testing of framework extensions:
+### **Unit Testing**
+Test new framework capabilities in isolation:
 
 ```java
-// Test new metadata types
 @Test
-void testStreamingMetaDataValidation()
+public void testNewActionType()
 {
-   QStreamingMetaData metadata = new QStreamingMetaData()
-      .withName("testStream")
-      .withStreamType("kafka")
-      .withBufferSize(1024);
-   
-   StreamingValidatorPlugin validator = new StreamingValidatorPlugin();
-   assertDoesNotThrow(() -> validator.validate(metadata));
-}
-
-// Test new action types
-@Test
-void testStreamingActionExecution()
-{
-   StreamingInput input = new StreamingInput()
-      .withDataStream(createTestStream());
-   
+   // Test new action type
    StreamingAction action = new StreamingAction();
+   StreamingInput input = new StreamingInput();
    StreamingOutput output = action.execute(input);
    
-   assertThat(output.getProcessedRecords()).isGreaterThan(0);
-}
-
-// Test new backend modules
-@Test
-void testRedisBackendModule()
-{
-   RedisBackendModule module = new RedisBackendModule();
-   
-   assertThat(module.getBackendType()).isEqualTo("redis");
-   assertThat(module.getQueryInterface()).isNotNull();
-   assertThat(module.getInsertInterface()).isNotNull();
+   // Verify behavior
+   assertThat(output).isNotNull();
 }
 ```
 
 ### **Integration Testing**
-Test your extensions with existing QQQ systems:
+Test new capabilities with existing QQQ systems:
 
 ```java
 @Test
-void testStreamingIntegration()
+public void testNewModuleIntegration()
 {
-   // Create QInstance with streaming config
-   QInstance qInstance = new QInstance();
-   qInstance.addStreamingConfig(new QStreamingMetaData()
-      .withName("testStream")
-      .withStreamType("kafka"));
+   // Test new module with QQQ core
+   QInstance instance = TestUtils.defineInstance();
+   instance.addBackend(new MyNewBackend());
    
-   // Test that streaming actions work
-   StreamingAction action = new StreamingAction();
-   StreamingOutput output = action.execute(createTestInput());
-   
-   assertThat(output.getStatus()).isEqualTo("SUCCESS");
+   // Verify integration
+   assertThat(instance.getBackends()).hasSize(1);
 }
 ```
 
 ## Performance and Scalability
 
-### **Framework Performance**
-When extending QQQ, consider performance implications:
+### **Performance Considerations**
+- **Memory Usage**: Monitor memory consumption of new features
+- **Execution Time**: Profile performance impact on existing operations
+- **Resource Management**: Ensure proper cleanup and resource handling
 
-```java
-// ✅ CORRECT - Efficient metadata handling
-public class StreamingMetaDataProducer implements MetaDataProducerInterface<QStreamingMetaData>
-{
-   private static final QStreamingMetaData CACHED_CONFIG = createDefaultConfig();
-   
-   @Override
-   public QStreamingMetaData produce(QInstance qInstance) throws QException
-   {
-      // Cache expensive configurations
-      return CACHED_CONFIG;
-   }
-}
-
-// ❌ WRONG - Expensive operations in metadata production
-public class StreamingMetaDataProducer implements MetaDataProducerInterface<QStreamingMetaData>
-{
-   @Override
-   public QStreamingMetaData produce(QInstance qInstance) throws QException
-   {
-      // Don't do expensive operations here
-      return createConfigFromDatabase(); // Expensive!
-   }
-}
-```
-
-### **Resource Management**
-Handle resources properly in your extensions:
-
-```java
-// ✅ CORRECT - Proper resource management
-public class RedisBackendModule implements QBackendModuleInterface, AutoCloseable
-{
-   private RedisClient redisClient;
-   
-   @Override
-   public void close() throws Exception
-   {
-      if (redisClient != null)
-      {
-         redisClient.close();
-      }
-   }
-}
-```
+### **Scalability Testing**
+- **Load Testing**: Test new features under load
+- **Concurrency**: Verify thread safety and concurrent access
+- **Resource Limits**: Test behavior under resource constraints
 
 ## Documentation and Examples
 
-### **Framework Documentation**
-Document your extensions for other QQQ developers:
+### **Code Documentation**
+- **Javadoc**: Document all public APIs and interfaces
+- **Implementation Notes**: Document design decisions and trade-offs
+- **Usage Examples**: Provide clear examples of how to use new features
 
-```java
-/*******************************************************************************
- ** Redis backend module for QQQ framework
- ** 
- ** Provides Redis as a storage backend for QQQ applications.
- ** Supports Redis data types: String, Hash, List, Set, Sorted Set.
- ** 
- ** Usage:
- ** 1. Add to QInstance: qInstance.addBackend(new RedisBackendMetaData())
- ** 2. Configure tables: table.setBackendDetails(new RedisTableBackendDetails())
- ** 3. Use standard QQQ actions: Query, Insert, Update, Delete
- ** 
- ** Performance: O(1) for most operations, supports Redis clustering
- *******************************************************************************/
-public class RedisBackendModule implements QBackendModuleInterface
-{
-   // Implementation...
-}
-```
-
-### **Example Implementations**
-Provide working examples of your extensions:
-
-```java
-// Example: Using Redis backend in QQQ
-public class RedisExampleMetaDataProducer implements MetaDataProducerInterface<QTableMetaData>
-{
-   @Override
-   public QTableMetaData produce(QInstance qInstance) throws QException
-   {
-      return QTableMetaData.newForEntity(RedisRecordEntity.class)
-         .withBackendDetails(new RedisTableBackendDetails()
-            .withKeyPrefix("user:")
-            .withDataType("hash")
-            .withTtlSeconds(3600));
-   }
-}
-```
+### **User Documentation**
+- **Feature Guides**: Document how to use new capabilities
+- **Migration Guides**: Help users adopt new features
+- **Best Practices**: Share recommended usage patterns
 
 ## Release and Distribution
 
 ### **Version Management**
-When releasing framework extensions:
+- **Backward Compatibility**: Ensure new features don't break existing code
+- **Feature Flags**: Consider feature flags for gradual rollout
+- **Deprecation Policy**: Follow QQQ's deprecation timeline
 
-```bash
-# Update your module version
-update-dep.sh qqq-backend-module-redis 0.26.1-SNAPSHOT
-
-# Update all QQQ dependencies
-update-all-qqq-deps.sh
-
-# Commit framework changes
-git commit -m "Add Redis backend module to QQQ framework v0.26.1-SNAPSHOT"
-```
-
-### **Backward Compatibility**
-Ensure your extensions don't break existing QQQ applications:
-
-```java
-// ✅ CORRECT - Backward compatible extension
-public class QInstance
-{
-   // Add new capabilities without breaking existing ones
-   private Map<String, QStreamingMetaData> streamingConfigs = new LinkedHashMap<>();
-   
-   // Existing methods remain unchanged
-   public Map<String, QTableMetaData> getTables()
-   {
-      return tables; // Existing functionality preserved
-   }
-   
-   // New methods for new capabilities
-   public Map<String, QStreamingMetaData> getStreamingConfigs()
-   {
-      return streamingConfigs;
-   }
-}
-```
+### **Distribution**
+- **Maven Central**: New modules published to Maven Central
+- **Documentation**: Update wiki and user guides
+- **Migration Support**: Help users adopt new features
 
 ---
 
-*QQQ framework development is about extending the platform's capabilities. Follow established patterns, test thoroughly, and ensure your extensions integrate seamlessly with existing systems.*
+*For development setup, see [Developer Onboarding](Developer-Onboarding). For testing strategy, see [Testing](Testing).*

@@ -1,4 +1,4 @@
-# qqq (Platform & Server)
+# QQQ
 
 QQQ is a **Low-code Application Framework for Engineers**. It's built for rapid development of admin panels, data-driven apps, and custom dashboards.
 
@@ -33,30 +33,11 @@ graph LR
     B <--> C
 ```
 
-- **Frontend**: Material Dashboard with custom widgets and forms
-- **Middleware**: HTTP server, CLI tools, Lambda functions
-- **Backend**: Core framework + specialized modules (RDBMS, filesystem, etc.)
-
 ## Quick Start
 
 1. **Build locally**: `mvn clean install` (see [Building Locally](Building-Locally))
 2. **Run sample**: `qqq-sample-project` shows a complete working app
 3. **Extend**: Add your own modules, actions, and UI components
-
-## Key Modules
-
-- **`qqq-backend-core`**: Framework foundation (actions, models, processes)
-- **`qqq-backend-module-rdbms`**: Database operations and queries
-- **`qqq-backend-module-filesystem`**: File and S3 operations
-- **`qqq-middleware-javalin`**: HTTP server and REST API
-- **`qqq-frontend-material-dashboard`**: React dashboard framework
-
-## Development Workflow
-
-- **Feature branches** → `develop` → **Release branches** → `main`
-- **Automated CI/CD** with CircleCI (builds, tests, publishes)
-- **Semantic versioning** with automated release management
-- **Maven Central** publishing for all artifacts
 
 ## Getting Help
 

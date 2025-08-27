@@ -37,23 +37,6 @@ Unit Tests (Individual components)
 ### **Testing Framework Stack**
 QQQ uses modern Java testing tools:
 
-```xml
-<!-- Core testing dependencies -->
-<dependency>
-   <groupId>org.junit.jupiter</groupId>
-   <artifactId>junit-jupiter</artifactId>
-   <version>5.8.1</version>
-   <scope>test</scope>
-</dependency>
-<dependency>
-   <groupId>org.assertj</groupId>
-   <artifactId>assertj-core</artifactId>
-   <version>3.23.1</version>
-   <scope>test</scope>
-</dependency>
-```
-
-**Key Tools:**
 - **JUnit 5**: Modern testing framework with lifecycle hooks
 - **AssertJ**: Fluent assertions for readable test code
 - **JaCoCo**: Code coverage analysis and enforcement
@@ -78,18 +61,6 @@ public class MyModuleTest extends BaseTest
       // Your test logic here
    }
 }
-
-// ❌ WRONG - Not using QQQ's test infrastructure
-public class MyModuleTest
-{
-   @Test
-   void testMyFeature()
-   {
-      // Missing QContext setup
-      // No test isolation
-      // Manual cleanup required
-   }
-}
 ```
 
 ## Coverage Requirements
@@ -98,38 +69,30 @@ public class MyModuleTest
 QQQ enforces coverage requirements that **must be met**:
 
 ```xml
-<!-- Coverage thresholds in pom.xml -->
-<properties>
-   <coverage.instructionCoveredRatioMinimum>0.80</coverage.instructionCoveredRatioMinimum>
-   <coverage.classCoveredRatioMinimum>0.95</coverage.classCoveredRatioMinimum>
-</properties>
+<coverage.haltOnFailure>true</coverage.haltOnFailure>
+<coverage.instructionCoveredRatioMinimum>0.80</coverage.instructionCoveredRatioMinimum>
+<coverage.classCoveredRatioMinimum>0.95</coverage.classCoveredRatioMinimum>
 ```
 
 **Coverage Rules:**
-- **80% instruction coverage**: Minimum line execution coverage
-- **95% class coverage**: Almost all classes must have tests
-- **Build fails**: If thresholds not met, build stops
-- **CI enforcement**: Coverage checked in all builds
+- **Instructions**: 80% minimum (build fails if below)
+- **Classes**: 95% minimum (build fails if below)
+- **Lines**: Monitored but not enforced
+- **Branches**: Monitored but not enforced
 
-### **Coverage Analysis**
-QQQ provides detailed coverage reporting:
+### **Coverage Enforcement**
+Coverage is checked automatically:
 
 ```bash
-# Generate coverage report
+# Check coverage without failing build
 mvn jacoco:report
 
-# View coverage in browser
+# Full build with coverage enforcement
+mvn clean install
+
+# Coverage report location
 open target/site/jacoco/index.html
-
-# Coverage summary in build output
-mvn verify
 ```
-
-**Coverage Reports Include:**
-- **Instruction Coverage**: Line-by-line execution analysis
-- **Branch Coverage**: Conditional logic coverage
-- **Class Coverage**: Class-level coverage statistics
-- **Untested Classes**: List of classes with 0% coverage
 
 ## Testing Patterns
 
@@ -137,341 +100,165 @@ mvn verify
 Test individual components in isolation:
 
 ```java
-// ✅ CORRECT - Testing QQQ components
 @Test
-void testStreamingActionExecution()
+void testActionExecution()
 {
-   // Arrange
-   StreamingInput input = new StreamingInput()
-      .withDataStream(createTestStream());
-   StreamingAction action = new StreamingAction();
-
-   // Act
-   StreamingOutput output = action.execute(input);
-
-   // Assert
-   assertThat(output.getStatus()).isEqualTo("SUCCESS");
-   assertThat(output.getProcessedRecords()).isGreaterThan(0);
-}
-
-// Test error conditions
-@Test
-void testStreamingActionWithInvalidInput()
-{
-   StreamingInput input = new StreamingInput()
-      .withDataStream(null);
-   StreamingAction action = new StreamingAction();
-
-   assertThatThrownBy(() -> action.execute(input))
-      .isInstanceOf(QException.class)
-      .hasMessageContaining("Data stream is required");
+   // Test action logic
+   MyAction action = new MyAction();
+   MyInput input = new MyInput("test");
+   MyOutput output = action.execute(input);
+   
+   // Verify results
+   assertThat(output.getResult()).isEqualTo("expected");
 }
 ```
 
 ### **Integration Testing**
-Test how QQQ components work together:
+Test how components work together:
 
 ```java
-// ✅ CORRECT - Testing component integration
 @Test
-void testStreamingWithBackendIntegration()
+void testBackendIntegration()
 {
-   // Create test QInstance with streaming config
-   QInstance qInstance = new QInstance();
-   qInstance.addStreamingConfig(new QStreamingMetaData()
-      .withName("testStream")
-      .withStreamType("kafka"));
+   // Test backend module with QQQ core
+   QInstance instance = TestUtils.defineInstance();
+   instance.addBackend(new RDBMSBackend());
    
-   // Initialize context with test instance
-   QContext.init(qInstance, newSession());
-   
-   // Test that streaming actions work with backend
-   StreamingAction action = new StreamingAction();
-   StreamingOutput output = action.execute(createTestInput());
-   
-   assertThat(output.getStatus()).isEqualTo("SUCCESS");
-   assertThat(output.getBackendStatus()).isEqualTo("CONNECTED");
+   // Verify integration
+   assertThat(instance.getBackends()).hasSize(1);
 }
 ```
 
 ### **Framework Testing**
-Test QQQ's core functionality:
+Test QQQ framework extensions:
 
 ```java
-// ✅ CORRECT - Testing QQQ framework features
 @Test
-void testQInstanceValidation()
+void testNewMetadataType()
 {
-   QInstance qInstance = new QInstance();
-   qInstance.addTable(new QTableMetaData().withName("testTable"));
+   // Test new metadata integration
+   QInstance instance = TestUtils.defineInstance();
+   instance.addMetaData(new MyNewMetaData());
    
-   // Test that validation works
-   QInstanceValidator validator = new QInstanceValidator();
-   assertDoesNotThrow(() -> validator.validate(qInstance));
-}
-
-@Test
-void testQContextManagement()
-{
-   QInstance qInstance = TestUtils.defineInstance();
-   QSession session = newSession();
-   
-   QContext.init(qInstance, session);
-   
-   assertThat(QContext.getQInstance()).isEqualTo(qInstance);
-   assertThat(QContext.getQSession()).isEqualTo(session);
-   
-   QContext.clear();
-   
-   assertThat(QContext.getQInstance()).isNull();
+   // Verify metadata is properly integrated
+   assertThat(instance.getMetaData(MyNewMetaData.class)).isNotNull();
 }
 ```
 
 ## Test Data Management
 
-### **Test Utilities**
-QQQ provides comprehensive test utilities:
+### **TestUtils Helper**
+QQQ provides utilities for test data:
 
 ```java
-// Use QQQ's TestUtils for common test data
-@Test
-void testWithTestData()
-{
-   // Create test QInstance
-   QInstance qInstance = TestUtils.defineInstance();
-   
-   // Create test records
-   QRecord testRecord = TestUtils.createTestRecord("person", Map.of(
-      "firstName", "John",
-      "lastName", "Doe"
-   ));
-   
-   // Create test session
-   QSession session = newSession("testUser");
-   
-   // Initialize context
-   QContext.init(qInstance, session);
-   
-   // Your test logic here
-}
+// Create test QInstance
+QInstance instance = TestUtils.defineInstance();
+
+// Create test session
+QSession session = TestUtils.newSession();
+
+// Create test records
+QRecord record = TestUtils.createRecord("person", Map.of("name", "John"));
 ```
 
-### **Memory Backend for Testing**
-QQQ uses in-memory storage for isolated testing:
+### **Memory Backend**
+Use in-memory storage for isolated testing:
 
 ```java
-// ✅ CORRECT - Using memory backend for tests
 @Test
-void testDataPersistence()
+void testWithMemoryBackend()
 {
-   // Memory backend is automatically reset between tests
-   InsertAction insertAction = new InsertAction();
-   InsertInput input = new InsertInput()
-      .withTableName("person")
-      .withRecord(createTestPerson());
+   // Memory backend provides isolated storage
+   QInstance instance = TestUtils.defineInstance();
+   instance.addBackend(new MemoryBackend());
    
-   InsertOutput output = insertAction.execute(input);
-   
-   assertThat(output.getRecordId()).isNotNull();
-   
-   // Verify data was stored
-   GetAction getAction = new GetAction();
-   GetInput getInput = new GetInput()
-      .withTableName("person")
-      .withRecordId(output.getRecordId());
-   
-   GetOutput getOutput = getAction.execute(getInput);
-   assertThat(getOutput.getRecord()).isNotNull();
-}
-
-// ❌ WRONG - Using external resources in tests
-@Test
-void testDataPersistence()
-{
-   // Don't use real databases in unit tests
-   // This makes tests slow and unreliable
-   DatabaseConnection db = new DatabaseConnection("localhost:3306");
-   // ... test logic
+   // Tests run in isolation
+   // No external dependencies
+   // Fast execution
 }
 ```
 
 ## Test Organization
 
 ### **Package Structure**
-Follow QQQ's test organization patterns:
+Organize tests to match source structure:
 
-```bash
-# Test package structure
-src/test/java/com/kingsrook/qqq/backend/core/
-├── BaseTest.java                    # Common test base class
-├── utils/
-│   └── TestUtils.java              # Test utilities
-├── actions/
-│   ├── ActionTest.java             # Action testing
-│   └── processes/
-│       └── ProcessTest.java        # Process testing
-├── model/
-│   └── metadata/
-│       └── MetadataTest.java       # Metadata testing
-└── modules/
-    └── backend/
-        └── BackendModuleTest.java   # Module testing
+```
+src/test/java/
+├── com/kingsrook/qqq/
+│   ├── actions/
+│   │   └── MyActionTest.java
+│   ├── models/
+│   │   └── MyModelTest.java
+│   └── modules/
+│       └── MyModuleTest.java
 ```
 
-### **Test Naming Conventions**
-Use descriptive test names following QQQ patterns:
+### **Naming Conventions**
+Follow QQQ test naming patterns:
 
 ```java
-// ✅ CORRECT - Descriptive test names
-@Test
-void testStreamingAction_WithValidInput_ReturnsSuccess()
-@Test
-void testStreamingAction_WithNullStream_ThrowsException()
-@Test
-void testStreamingAction_WithLargeData_ProcessesCorrectly()
+// Test class names
+public class MyActionTest extends BaseTest
+public class MyModuleIntegrationTest extends BaseTest
 
-// ❌ WRONG - Generic test names
+// Test method names
 @Test
-void testStreamingAction()
+void testActionExecution()
 @Test
-void test1()
+void testActionWithInvalidInput()
 @Test
-void test()
-```
-
-## Testing Framework Extensions
-
-### **Testing New Action Types**
-When adding new actions to QQQ:
-
-```java
-// ✅ CORRECT - Testing new QQQ actions
-public class StreamingActionTest extends BaseTest
-{
-   @Test
-   void testStreamingActionExecution()
-   {
-      // Test the action in QQQ context
-      StreamingAction action = new StreamingAction();
-      StreamingInput input = createTestInput();
-      
-      StreamingOutput output = action.execute(input);
-      
-      assertThat(output.getStatus()).isEqualTo("SUCCESS");
-   }
-   
-   @Test
-   void testStreamingActionValidation()
-   {
-      // Test input validation
-      StreamingAction action = new StreamingAction();
-      
-      assertThatThrownBy(() -> action.execute(null))
-         .isInstanceOf(QException.class)
-         .hasMessageContaining("Input is required");
-   }
-   
-   @Test
-   void testStreamingActionIntegration()
-   {
-      // Test with QQQ's memory backend
-      QInstance qInstance = TestUtils.defineInstance();
-      QContext.init(qInstance, newSession());
-      
-      StreamingAction action = new StreamingAction();
-      StreamingOutput output = action.execute(createTestInput());
-      
-      assertThat(output.getStatus()).isEqualTo("SUCCESS");
-   }
-}
-```
-
-### **Testing New Backend Modules**
-When adding new storage backends:
-
-```java
-// ✅ CORRECT - Testing new backend modules
-public class RedisBackendModuleTest extends BaseTest
-{
-   @Test
-   void testBackendModuleRegistration()
-   {
-      RedisBackendModule module = new RedisBackendModule();
-      
-      assertThat(module.getBackendType()).isEqualTo("redis");
-      assertThat(module.getQueryInterface()).isNotNull();
-      assertThat(module.getInsertInterface()).isNotNull();
-   }
-   
-   @Test
-   void testBackendModuleIntegration()
-   {
-      // Test that the module integrates with QQQ
-      QInstance qInstance = new QInstance();
-      qInstance.addBackend(new RedisBackendMetaData()
-         .withName("testRedis")
-         .withHost("localhost")
-         .withPort(6379));
-      
-      QContext.init(qInstance, newSession());
-      
-      // Test that actions work with the new backend
-      QueryAction queryAction = new QueryAction();
-      QueryInput input = new QueryInput()
-         .withTableName("testTable")
-         .withBackendName("testRedis");
-      
-      QueryOutput output = queryAction.execute(input);
-      assertThat(output.getRecords()).isNotNull();
-   }
-}
+void testActionIntegration()
 ```
 
 ## Performance Testing
 
-### **Framework Performance Tests**
-Test QQQ's performance characteristics:
+### **Load Testing**
+Test framework performance under load:
 
 ```java
-// ✅ CORRECT - Performance testing for QQQ
 @Test
-void testLargeDataSetPerformance()
+void testConcurrentActionExecution()
 {
-   // Create large test dataset
-   List<QRecord> largeDataset = createLargeDataset(10000);
+   // Test multiple concurrent actions
+   ExecutorService executor = Executors.newFixedThreadPool(10);
+   List<Future<MyOutput>> futures = new ArrayList<>();
    
-   // Measure performance
-   long startTime = System.currentTimeMillis();
+   for (int i = 0; i < 100; i++)
+   {
+      futures.add(executor.submit(() -> action.execute(input)));
+   }
    
-   StreamingAction action = new StreamingAction();
-   StreamingInput input = new StreamingInput()
-      .withDataStream(createStreamFromRecords(largeDataset));
-   
-   StreamingOutput output = action.execute(input);
-   
-   long endTime = System.currentTimeMillis();
-   long duration = endTime - startTime;
-   
-   // Assert performance requirements
-   assertThat(duration).isLessThan(5000); // 5 seconds max
-   assertThat(output.getProcessedRecords()).isEqualTo(10000);
+   // Verify all actions complete successfully
+   futures.forEach(future -> assertThat(future.get()).isNotNull());
 }
+```
 
-// ❌ WRONG - Not measuring actual performance
+### **Memory Testing**
+Monitor memory usage in tests:
+
+```java
 @Test
-void testPerformance()
+void testMemoryUsage()
 {
-   // Just running the code doesn't measure performance
-   StreamingAction action = new StreamingAction();
-   action.execute(createTestInput());
-   // No timing or assertions
+   // Monitor memory before
+   long memoryBefore = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+   
+   // Execute action
+   action.execute(input);
+   
+   // Monitor memory after
+   long memoryAfter = Runtime.getRuntime().totalMemory() - Runtime.getRuntime().freeMemory();
+   
+   // Verify reasonable memory usage
+   assertThat(memoryAfter - memoryBefore).isLessThan(10 * 1024 * 1024); // 10MB
 }
 ```
 
 ## Test Execution
 
-### **Running Tests Locally**
-Execute tests during development:
+### **Local Testing**
+Run tests during development:
 
 ```bash
 # Run all tests
@@ -481,184 +268,61 @@ mvn test
 mvn test -pl qqq-backend-core
 
 # Run specific test class
-mvn test -Dtest=StreamingActionTest
+mvn test -Dtest=MyActionTest
 
 # Run specific test method
-mvn test -Dtest=StreamingActionTest#testStreamingActionExecution
-
-# Run with coverage
-mvn test jacoco:report
-
-# Run integration tests
-mvn verify
+mvn test -Dtest=MyActionTest#testActionExecution
 ```
 
-### **Test Output Management**
-QQQ captures test output for analysis:
+### **CI/CD Integration**
+Tests run automatically in CI:
 
 ```bash
-# Test output goes to files by default
-ls target/surefire-reports/
-# StreamingActionTest.txt
-# RedisBackendModuleTest.txt
-
-# Console output (for debugging)
-mvn test -DtestOutputToFile=false
-
-# Coverage reports
-open target/site/jacoco/index.html
+# CircleCI runs tests on every commit
+# Coverage is enforced
+# Build fails if coverage drops below thresholds
 ```
 
-## CI/CD Testing
-
-### **CircleCI Integration**
-QQQ's CI pipeline enforces testing:
-
-```yaml
-# .circleci/config.yml testing steps
-- run:
-    name: Run Tests
-    command: mvn test
-    
-- run:
-    name: Check Coverage
-    command: mvn verify
-    
-- run:
-    name: Upload Coverage Reports
-    command: |
-      mkdir -p test-results
-      cp -r */target/site/jacoco test-results/
-```
-
-**CI Requirements:**
-- **All tests must pass** before merge
-- **Coverage thresholds enforced** in CI
-- **Test artifacts preserved** for analysis
-- **Build fails** if testing requirements not met
-
-## Troubleshooting Tests
+## Troubleshooting
 
 ### **Common Test Issues**
-
-#### **Coverage Threshold Failures**
 ```bash
-# Check coverage for specific module
-mvn jacoco:report -pl qqq-backend-core
+# Coverage failure
+mvn jacoco:report  # Check coverage report
 
-# View detailed coverage
-open target/site/jacoco/index.html
+# Test timeout
+mvn test -Dtest.timeout=300  # Increase timeout
 
-# Find untested classes
-grep -r "missed=\"0\"" target/site/jacoco/
+# Memory issues
+mvn test -Dtest.maxMemory=2g  # Increase memory
 ```
 
-#### **Test Isolation Problems**
-```java
-// ✅ CORRECT - Proper test isolation
-@BeforeEach
-void setUp()
-{
-   // BaseTest handles most setup
-   super.setUp();
-   
-   // Additional setup specific to this test
-   additionalSetup();
-}
+### **Test Debugging**
+```bash
+# Run with debug output
+mvn test -X
 
-@AfterEach
-void tearDown()
-{
-   // BaseTest handles cleanup
-   super.tearDown();
-   
-   // Additional cleanup if needed
-   additionalCleanup();
-}
+# Run single test with debug
+mvn test -Dtest=MyActionTest -DtestOutputToFile=false
+
+# Check test output files
+ls -la target/surefire-reports/
 ```
 
-#### **Context Management Issues**
-```java
-// ✅ CORRECT - Proper QContext management
-@Test
-void testWithCustomContext()
-{
-   QInstance customInstance = createCustomInstance();
-   QSession customSession = createCustomSession();
-   
-   QContext.init(customInstance, customSession);
-   
-   try
-   {
-      // Your test logic here
-      testLogic();
-   }
-   finally
-   {
-      // Always clean up context
-      QContext.clear();
-   }
-}
-```
+## Best Practices
 
-### **Getting Help with Tests**
-- **Review existing tests**: Study how similar functionality is tested
-- **Check BaseTest**: Understand common testing patterns
-- **Use TestUtils**: Leverage existing test utilities
-- **Team review**: Submit PRs for testing feedback
-
-## Testing Best Practices
-
-### **Test Design Principles**
-Follow these principles for effective QQQ testing:
-
-1. **Test Real Behavior**: Test actual QQQ functionality, not implementation details
-2. **Use QQQ Infrastructure**: Leverage BaseTest, TestUtils, and memory backend
-3. **Test Integration**: Verify components work together, not just in isolation
-4. **Cover Edge Cases**: Test error conditions and boundary scenarios
-5. **Maintain Performance**: Ensure tests run quickly and reliably
+### **Test Design**
+- **Arrange-Act-Assert**: Structure tests clearly
+- **Test Names**: Use descriptive test method names
+- **Single Responsibility**: Each test verifies one thing
+- **Real Data**: Use realistic test data
 
 ### **Test Maintenance**
-Keep tests maintainable and reliable:
-
-```java
-// ✅ CORRECT - Maintainable test structure
-public class StreamingActionTest extends BaseTest
-{
-   private StreamingAction action;
-   private StreamingInput validInput;
-   
-   @BeforeEach
-   void setUp()
-   {
-      super.setUp();
-      action = new StreamingAction();
-      validInput = createValidTestInput();
-   }
-   
-   @Test
-   void testValidExecution()
-   {
-      StreamingOutput output = action.execute(validInput);
-      assertThat(output.getStatus()).isEqualTo("SUCCESS");
-   }
-   
-   @Test
-   void testInvalidInput()
-   {
-      assertThatThrownBy(() -> action.execute(null))
-         .isInstanceOf(QException.class);
-   }
-   
-   private StreamingInput createValidTestInput()
-   {
-      return new StreamingInput()
-         .withDataStream(createTestStream())
-         .withConfig(createTestConfig());
-   }
-}
-```
+- **Keep Tests Fast**: Tests should run quickly
+- **Isolate Tests**: Tests should not depend on each other
+- **Clean Setup**: Use @BeforeEach and @AfterEach properly
+- **Update Tests**: Keep tests current with code changes
 
 ---
 
-*QQQ's testing approach ensures framework quality and reliability. Write comprehensive tests, meet coverage requirements, and use QQQ's testing infrastructure for effective framework development.*
+*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards).*

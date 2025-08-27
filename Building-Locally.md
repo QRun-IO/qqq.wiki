@@ -100,64 +100,40 @@ QQQ redirects test output by default:
 <redirectTestOutputToFile>${testOutputToFile}</redirectTestOutputToFile>
 ```
 
-**Behavior:**
-- **Default**: Test output goes to files in `target/surefire-reports/`
-- **Override**: Use `-DtestOutputToFile=false` for console output
-- **CI**: CircleCI concatenates all test outputs
-
-### **Conditional Shading**
-QQQ can build shaded JARs for Lambda:
-```xml
-<plugin.shade.phase>${plugin.shade.phase}</plugin.shade.phase>
-```
-
-**Usage:**
-- **Default**: No shading (standard JARs)
-- **Lambda**: Use `-P buildShadedJar` for AWS Lambda deployment
+**Default behavior:**
+- Test output goes to files under `target/surefire-reports/`
+- Console output suppressed for clean builds
+- Override with `-DtestOutputToFile=false`
 
 ## QQQ Development Workflow
 
-### **1. Core Framework Development**
+### **Core Development**
 ```bash
-# Make changes to QQQ core
-cd qqq-backend-core
-# Edit source files
+# Build core framework only
+mvn clean install -pl qqq-backend-core
 
 # Run tests with coverage
-mvn test
+mvn test jacoco:report
 
-# Build and install to local repository
-mvn clean install
+# Check code style
+mvn checkstyle:check
 ```
 
-### **2. Module Development**
+### **Module Development**
 ```bash
-# Work on specific modules
-cd qqq-backend-module-rdbms
-# Make changes
+# Build specific module
+mvn clean install -pl qqq-backend-module-rdbms
 
-# Test the module
-mvn test
-
-# Build and install
-mvn clean install
-```
-
-### **3. Integration Testing**
-```bash
-# Build everything to test integration
-mvn clean install
+# Build module and dependencies
+mvn clean install -pl qqq-backend-module-rdbms -am
 
 # Run integration tests
-mvn verify
-
-# Test with sample project
-mvn clean install -P withSample
+mvn test -pl qqq-sample-project
 ```
 
-### **4. Frontend Development**
+### **Frontend Development**
 ```bash
-# Work on dashboard framework
+# Navigate to frontend
 cd qqq-frontend-material-dashboard
 
 # Install dependencies
@@ -166,157 +142,77 @@ npm install
 # Start development server
 npm start
 
-# Build for testing
+# Build for production
 npm run build
-
-# Export to backend for integration
-npm run export
 ```
 
 ## QQQ Build Commands
 
-### **Core Development Commands**
-```bash
-# Build all modules
-mvn clean install
-
-# Build specific module
-mvn clean install -pl qqq-backend-core
-
-# Build multiple modules
-mvn clean install -pl qqq-backend-core,qqq-backend-module-rdbms
-
-# Skip tests for fast iteration
-mvn clean install -DskipTests
-
-# Run only tests
-mvn test
-
-# Run integration tests
-mvn verify
-```
-
-### **Quality Assurance Commands**
+### **Quality Checks**
 ```bash
 # Check code style
 mvn checkstyle:check
 
-# Generate coverage report
-mvn jacoco:report
+# Run tests with coverage
+mvn test jacoco:report
 
-# View coverage in browser
-open target/site/jacoco/index.html
-
-# Generate Javadoc
-mvn javadoc:javadoc
+# Verify coverage thresholds
+mvn verify
 ```
 
-### **Performance Commands**
+### **Full Build**
 ```bash
-# Parallel builds
-mvn clean install -T 4
-
-# Build with debug info
-mvn clean install -X
-
-# Show dependency tree
-mvn dependency:tree
-```
-
-## QQQ Build Troubleshooting
-
-### **Coverage Failures**
-```bash
-# Error: "Coverage check failed"
-# Solution: Improve test coverage or temporarily disable
-mvn clean install -Dcoverage.haltOnFailure=false
-```
-
-### **Checkstyle Violations**
-```bash
-# Error: "Checkstyle violations found"
-# Solution: Fix code style or use IDE integration
-# Checkstyle config: qqq/checkstyle/config.xml
-```
-
-### **Version Issues**
-```bash
-# Error: "revision property not found"
-# Solution: Use Maven wrapper or update Maven version
-./mvnw clean install
-```
-
-### **Test Failures**
-```bash
-# Error: "Tests failed"
-# Solution: Check test output files
-ls target/surefire-reports/
-cat target/surefire-reports/*.txt
-
-# Or run with console output
-mvn test -DtestOutputToFile=false
-```
-
-### **Build Dependencies**
-```bash
-# Error: "Could not resolve dependencies"
-# Solution: Clean and rebuild
-mvn clean
-rm -rf ~/.m2/repository/com/kingsrook/qqq
+# Complete build with all modules
 mvn clean install
+
+# Build with sample project
+mvn clean install -P withSample
+
+# Build for release
+mvn clean install -P release
 ```
 
-## QQQ Development Environment
-
-### **IDE Integration**
-QQQ provides IntelliJ configuration files:
-```
-qqq-dev-tools/intellij/
-├── Kingsrook_Code_Style.xml
-├── Kingsrook_Copyright_Profile.xml
-└── README.md
-```
-
-### **Code Style Enforcement**
-QQQ enforces strict coding standards:
-- **Checkstyle**: Automated code style checking
-- **Coverage**: Minimum test coverage requirements
-- **Headers**: Kingsrook copyright headers required
-- **Formatting**: Consistent code formatting
-
-### **Testing Strategy**
-QQQ uses comprehensive testing:
-- **Unit Tests**: JUnit 5 with AssertJ assertions
-- **Integration Tests**: Module integration testing
-- **Coverage**: JaCoCo coverage reporting
-- **Output**: Test output captured for CI analysis
-
-## QQQ Build Performance
-
-### **Parallel Builds**
+### **Module-Specific Builds**
 ```bash
-# Use multiple threads
-mvn clean install -T 4
-```
-
-### **Incremental Builds**
-```bash
-# Build only changed modules
+# Build single module
 mvn clean install -pl qqq-backend-core
 
-# Skip tests for faster iteration
-mvn clean install -DskipTests
+# Build module and dependencies
+mvn clean install -pl qqq-backend-module-rdbms -am
+
+# Build module tree
+mvn clean install -pl qqq-backend-core -amd
 ```
 
-### **Dependency Management**
-```bash
-# Analyze dependencies
-mvn dependency:analyze
+## Troubleshooting
 
-# Check for conflicts
-mvn dependency:tree -Dverbose
+### **Common Build Issues**
+```bash
+# Java version mismatch
+java -version  # Must be 17+
+
+# Maven version too old
+mvn -version   # Must be 3.8+
+
+# Coverage failure
+mvn jacoco:report  # Check coverage report
+
+# Checkstyle failure
+mvn checkstyle:check  # Review style violations
+```
+
+### **Performance Optimization**
+```bash
+# Skip tests for faster build
+mvn clean install -DskipTests
+
+# Parallel build
+mvn clean install -T 1C
+
+# Offline mode (if dependencies cached)
+mvn clean install -o
 ```
 
 ---
 
-*QQQ's build system is designed for framework development with strict quality standards.
+*For module details, see [Core Modules](Core-Modules). For development setup, see [Developer Onboarding](Developer-Onboarding).*

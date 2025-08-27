@@ -99,198 +99,154 @@ graph TB
 - **Connection Management**: MongoDB driver integration
 
 **Dependencies**: `qqq-backend-core`
-**When to use**: When you need document-based data storage.
+**When to use**: Document-based data, JSON-like structures, NoSQL requirements.
 
 ### **`qqq-backend-module-sqlite`** - Embedded Database
 **Purpose**: Lightweight, embedded database operations.
 
 **What it provides:**
-- **Embedded Storage**: No external database server needed
-- **File-Based**: Single file database storage
-- **SQL Operations**: Standard SQL support
-- **Portable**: Easy to deploy and distribute
+- **Embedded Database**: No separate database server needed
+- **File-based Storage**: Single file contains entire database
+- **SQL Support**: Standard SQL operations
+- **Zero Configuration**: Works out of the box
 
 **Dependencies**: `qqq-backend-core`
-**When to use**: Desktop apps, embedded systems, simple applications.
+**When to use**: Development, testing, embedded applications, simple deployments.
 
 ## Middleware Modules
 
 ### **`qqq-middleware-javalin`** - HTTP Server
-**Purpose**: Provide REST API and web server capabilities.
+**Purpose**: Provide REST API and web interface.
 
 **What it provides:**
-- **HTTP Server**: Javalin-based web server
-- **REST Endpoints**: API endpoint generation from QQQ actions
-- **Static Files**: Serve frontend assets and files
-- **CORS Support**: Cross-origin resource sharing
-- **OpenAPI Integration**: Automatic API documentation
-- **Frontend Integration**: Material Dashboard hosting
-
-**Dependencies**: `qqq-backend-core`, `qqq-openapi`
-**When to use**: Web applications, REST APIs, browser-based UIs.
-
-### **`qqq-middleware-picocli`** - Command Line Interface
-**Purpose**: Provide command-line access to QQQ functionality.
-
-**What it provides:**
-- **CLI Commands**: Command-line interface for actions
-- **Interactive Shell**: JLine3-based interactive shell
-- **Command Parsing**: Automatic argument parsing and validation
-- **Help Generation**: Built-in help and usage information
+- **HTTP Server**: Embedded web server with REST endpoints
+- **API Routing**: Automatic route generation from QQQ actions
+- **Frontend Serving**: Hosts React dashboard
+- **Hot Reloading**: Development-time metadata updates
 
 **Dependencies**: `qqq-backend-core`
-**When to use**: Command-line tools, automation scripts, server administration.
+**When to use**: Web applications, REST APIs, browser-based interfaces.
+
+### **`qqq-middleware-picocli`** - CLI Commands
+**Purpose**: Command-line interface for QQQ applications.
+
+**What it provides:**
+- **CLI Framework**: Command-line argument parsing
+- **Action Integration**: Expose QQQ actions as CLI commands
+- **Batch Processing**: Run actions from command line
+- **Scripting**: Automate QQQ operations
+
+**Dependencies**: `qqq-backend-core`
+**When to use**: Server administration, batch processing, automation scripts.
 
 ### **`qqq-middleware-lambda`** - AWS Lambda
-**Purpose**: Serverless deployment of QQQ applications.
+**Purpose**: Serverless deployment of QQQ actions.
 
 **What it provides:**
-- **Lambda Functions**: AWS Lambda integration
-- **Serverless**: No server management required
-- **Event-Driven**: AWS event integration
-- **Scalable**: Automatic scaling based on demand
+- **Lambda Integration**: Deploy actions as serverless functions
+- **Event Handling**: Process AWS events (S3, SQS, etc.)
+- **Scalability**: Automatic scaling based on demand
+- **Cost Optimization**: Pay only for execution time
 
 **Dependencies**: `qqq-backend-core`
-**When to use**: Serverless applications, AWS-based deployments.
+**When to use**: Event-driven processing, serverless architectures, AWS integration.
 
 ### **`qqq-middleware-slack`** - Slack Integration
-**Purpose**: Integrate QQQ applications with Slack.
+**Purpose**: Slack bot integration for QQQ applications.
 
 **What it provides:**
-- **Slack Bots**: Bot integration for Slack workspaces
-- **Command Handling**: Slack slash command processing
-- **Message Integration**: Send/receive Slack messages
-- **Workflow Integration**: Slack-based workflow triggers
+- **Slack Bot**: Interactive bot for Slack workspaces
+- **Action Commands**: Execute QQQ actions via Slack
+- **Notifications**: Send QQQ events to Slack channels
+- **User Interaction**: Chat-based interface to QQQ
 
 **Dependencies**: `qqq-backend-core`
-**When to use**: Team collaboration, workflow automation, notifications.
+**When to use**: Team collaboration, notifications, chat-based interfaces.
 
-## Frontend & Support Modules
+## Frontend & Support
 
 ### **`qqq-frontend-material-dashboard`** - React Dashboard
-**Purpose**: Provide a modern, responsive web interface.
+**Purpose**: Modern web interface for QQQ applications.
 
 **What it provides:**
-- **React 18**: Modern React framework
+- **React 18**: Modern UI framework with hooks
 - **TypeScript**: Type-safe development
 - **Material-UI**: Professional component library
 - **QQQ Integration**: Metadata-driven UI generation
 - **Custom Widgets**: Extensible widget system
-- **Responsive Design**: Mobile and desktop support
 
-**Dependencies**: `qqq-backend-core`
-**When to use**: Web applications, admin panels, user dashboards.
+**Dependencies**: Node.js, npm/yarn
+**When to use**: Web dashboards, admin panels, user interfaces.
 
 ### **`qqq-openapi`** - API Documentation
-**Purpose**: Generate and serve OpenAPI documentation.
+**Purpose**: Generate OpenAPI specifications for QQQ APIs.
 
 **What it provides:**
 - **API Documentation**: Automatic OpenAPI spec generation
 - **Swagger UI**: Interactive API documentation
-- **Schema Generation**: Request/response schema documentation
-- **Endpoint Discovery**: Automatic endpoint documentation
+- **Client Generation**: Generate client libraries
+- **API Testing**: Built-in API testing interface
 
 **Dependencies**: `qqq-backend-core`
-**When to use**: API development, third-party integration, developer documentation.
+**When to use**: API documentation, client library generation, API testing.
 
-### **`qqq-language-support-javascript`** - JavaScript Execution
-**Purpose**: Execute JavaScript code within QQQ applications.
+### **`qqq-language-support-javascript`** - JS Execution
+**Purpose**: Execute JavaScript within QQQ applications.
 
 **What it provides:**
 - **JavaScript Engine**: Nashorn or GraalJS integration
-- **Code Execution**: Runtime JavaScript evaluation
-- **QQQ Integration**: Access to QQQ actions and data
-- **Sandboxing**: Secure execution environment
+- **Action Scripting**: Write actions in JavaScript
+- **Dynamic Logic**: Runtime JavaScript execution
+- **Integration**: Bridge between JavaScript and Java
 
 **Dependencies**: `qqq-backend-core`
-**When to use**: Dynamic business logic, scripting, custom calculations.
+**When to use**: Dynamic business logic, JavaScript developers, rapid prototyping.
 
-## Utility Modules
+## Maven Dependencies
 
-### **`qqq-utility-lambdas`** - Utility Functions
-**Purpose**: Common utility functions and helpers.
-
-**What it provides:**
-- **Helper Functions**: Common utility operations
-- **Data Processing**: Data transformation utilities
-- **Validation**: Input validation helpers
-- **Formatting**: Data formatting utilities
-
-**Dependencies**: `qqq-backend-core`
-**When to use**: Common utility functions, data processing, validation.
-
-## Module Dependencies
-
-```mermaid
-graph TD
-    A[qqq-backend-core] --> B1[qqq-backend-module-rdbms]
-    A --> B2[qqq-backend-module-filesystem]
-    A --> B3[qqq-backend-module-mongodb]
-    A --> B4[qqq-backend-module-sqlite]
-    
-    A --> C1[qqq-middleware-javalin]
-    A --> C2[qqq-middleware-picocli]
-    A --> C3[qqq-middleware-lambda]
-    A --> C4[qqq-middleware-slack]
-    
-    A --> D1[qqq-frontend-material-dashboard]
-    A --> D2[qqq-openapi]
-    A --> D3[qqq-language-support-javascript]
-    
-    C1 --> D2
-    C1 --> B1
-    C1 --> D3
-```
-
-## Choosing Your Modules
-
-### **Minimal Setup** (Core Only)
+### **Core Setup**
 ```xml
 <dependency>
     <groupId>com.kingsrook.qqq</groupId>
     <artifactId>qqq-backend-core</artifactId>
+    <version>${qqq.version}</version>
 </dependency>
 ```
-**Use case**: Building custom applications, embedding in other systems.
 
-### **Standard Web App**
+### **Backend Modules**
 ```xml
-<dependency>
-    <groupId>com.kingsrook.qqq</groupId>
-    <artifactId>qqq-backend-core</artifactId>
-</dependency>
+<!-- RDBMS Support -->
 <dependency>
     <groupId>com.kingsrook.qqq</groupId>
     <artifactId>qqq-backend-module-rdbms</artifactId>
+    <version>${qqq.version}</version>
 </dependency>
+
+<!-- Filesystem Support -->
+<dependency>
+    <groupId>com.kingsrook.qqq</groupId>
+    <artifactId>qqq-backend-module-filesystem</artifactId>
+    <version>${qqq.version}</version>
+</dependency>
+```
+
+### **Middleware**
+```xml
+<!-- HTTP Server -->
 <dependency>
     <groupId>com.kingsrook.qqq</groupId>
     <artifactId>qqq-middleware-javalin</artifactId>
+    <version>${qqq.version}</version>
 </dependency>
-<dependency>
-    <groupId>com.kingsrook.qqq</groupId>
-    <artifactId>qqq-frontend-material-dashboard</artifactId>
-</dependency>
-```
-**Use case**: Full-stack web applications with database and UI.
 
-### **CLI Tool**
-```xml
-<dependency>
-    <groupId>com.kingsrook.qqq</groupId>
-    <artifactId>qqq-backend-core</artifactId>
-</dependency>
-<dependency>
-    <groupId>com.kingsrook.qqq</groupId>
-    <artifactId>qqq-backend-module-rdbms</artifactId>
-</dependency>
+<!-- CLI Commands -->
 <dependency>
     <groupId>com.kingsrook.qqq</groupId>
     <artifactId>qqq-middleware-picocli</artifactId>
+    <version>${qqq.version}</version>
 </dependency>
 ```
-**Use case**: Command-line tools and automation scripts.
 
 ---
 
-*Each module is designed to be independent and focused. Include only what you need to keep your applications lean and maintainable.*
+*For architecture details, see [High-Level Architecture](High-Level-Architecture). For development workflow, see [Building Locally](Building-Locally).*

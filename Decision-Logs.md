@@ -98,92 +98,32 @@ docs/decisions/ADR-XXX-short-title.md
 
 ## Implementation
 
-[How will we implement this? Any specific steps or considerations?]
+[How will we implement this? What steps are needed?]
 
-## Alternatives Considered
+## Status
 
-- **Alternative 1**: [Description and why we didn't choose it]
-- **Alternative 2**: [Description and why we didn't choose it]
-
-## References
-
-- [Related issues, discussions, or documentation]
-- [External resources or research]
-
-## Notes
-
-[Any additional context, lessons learned, or follow-up items]
+[Current status and any updates since the decision was made.]
 ```
 
 ## Example ADR
 
 ### **ADR-001: Maven Module Structure**
 
-```markdown
-# ADR-001: Maven Module Structure
-
 **Status**: Accepted  
 **Date**: 2024-01-15  
-**Deciders**: James, Alex, Sarah, Mike  
-**Tags**: architecture, build-system, maven
+**Deciders**: QQQ Team  
+**Tags**: architecture, build-system
 
-## Context
+**Context**: QQQ needs a clear module structure that supports independent development while maintaining consistency.
 
-QQQ needs a clear module structure that allows users to include only what they need. We need to balance flexibility with maintainability.
+**Decision**: Use Maven parent-child structure with `revision` property for version management.
 
-## Decision
+**Rationale**: Maven's module system provides dependency management, while `revision` property enables automated versioning in CI/CD.
 
-We will use a flat Maven module structure where each major component is a separate module with clear dependencies. Users can include individual modules or use the BOM for version management.
-
-## Rationale
-
-- **Flexibility**: Users only include what they need
-- **Maintainability**: Clear separation of concerns
-- **Testing**: Each module can be tested independently
-- **Dependencies**: Clear dependency management through BOM
-
-## Consequences
-
-### Positive
-- Users can minimize their dependencies
-- Clear module boundaries
-- Independent versioning possible
-- Easier to test individual components
-
-### Negative
-- More complex dependency management
-- Need to maintain BOM for version consistency
-- Potential for version conflicts
-
-### Neutral
-- Build process remains the same
-- Existing CI/CD pipeline works
-
-## Implementation
-
-1. Create separate Maven modules for each major component
-2. Use BOM to manage versions centrally
-3. Document module dependencies clearly
-4. Provide examples of common module combinations
-
-## Alternatives Considered
-
-- **Monolithic JAR**: Too large, forces users to include everything
-- **Hierarchical modules**: More complex, harder to understand
-- **Plugin system**: Overkill for our current needs
-
-## References
-
-- Issue #123: Module structure discussion
-- Maven BOM documentation
-- Spring Boot module structure analysis
-
-## Notes
-
-- Monitor dependency conflicts in user projects
-- Consider automated dependency analysis
-- Review this decision in 6 months
-```
+**Consequences**: 
+- **Positive**: Consistent versions across modules, automated CI/CD integration
+- **Negative**: More complex build setup, requires Maven 3.8+
+- **Neutral**: Standard Maven practices
 
 ## Managing ADRs
 
@@ -193,72 +133,60 @@ docs/decisions/
 ├── ADR-001-maven-module-structure.md
 ├── ADR-002-javalin-http-server.md
 ├── ADR-003-rdbms-backend-interface.md
-├── README.md
-└── index.md
+└── README.md
 ```
 
 ### **Status Tracking**
-- **Proposed**: Under discussion, not yet decided
-- **Accepted**: Decision made, ready for implementation
-- **Superseded**: Replaced by a newer decision
-- **Deprecated**: Decision is no longer relevant
+- **Proposed**: Under discussion
+- **Accepted**: Decision made, ready to implement
+- **Superseded**: Replaced by newer decision
+- **Deprecated**: No longer relevant
 
 ### **Index File**
-Create an `index.md` to make ADRs searchable:
-
-```markdown
-# Architecture Decision Records
-
-## Active Decisions
-- [ADR-001: Maven Module Structure](ADR-001-maven-module-structure.md) - Accepted
-- [ADR-002: Javalin HTTP Server](ADR-002-javalin-http-server.md) - Accepted
-
-## Superseded Decisions
-- [ADR-003: Old Approach](ADR-003-old-approach.md) - Superseded by ADR-004
-
-## By Category
-- **Architecture**: ADR-001, ADR-002
-- **Performance**: ADR-005
-- **Breaking Changes**: ADR-006
-```
+Maintain `docs/decisions/README.md` with:
+- List of all ADRs
+- Current status
+- Quick reference by topic
 
 ## Best Practices
 
 ### **Writing Good ADRs**
-- **Be specific**: Clear, actionable decisions
-- **Explain why**: Rationale is more important than what
-- **Consider alternatives**: Show you thought through options
-- **Think long-term**: How will this affect future development?
+- **Be concise** - One page maximum
+- **Focus on why** - Not just what we decided
+- **Include alternatives** - Show what we considered
+- **Update status** - Keep current as we learn
 
 ### **Keeping ADRs Current**
-- **Update status** when decisions change
-- **Add notes** as you learn more during implementation
-- **Link related** ADRs together
-- **Review periodically** to ensure relevance
+- **Review regularly** - Check if decisions still make sense
+- **Update status** - Mark superseded or deprecated
+- **Add lessons learned** - What worked, what didn't
+- **Archive old ones** - Move to separate folder
 
 ### **Team Process**
-- **Create ADR** when proposing significant changes
-- **Discuss in team** before finalizing
-- **Update during implementation** with lessons learned
-- **Archive** when decisions are superseded
+- **Create when needed** - Don't force ADRs for everything
+- **Discuss as team** - Get input from everyone
+- **Reference in code** - Link ADRs to implementation
+- **Learn from outcomes** - Update based on results
 
 ## Integration with Workflow
 
 ### **Feature Development**
-1. **Big feature** → Create ADR first
-2. **Small feature** → Just implement, no ADR needed
-3. **Breaking change** → Always create ADR
+- **Big changes**: Create ADR first
+- **Implementation**: Reference ADR in PRs
+- **Review**: Check if ADR is still valid
 
 ### **Code Review**
-- **Reference ADRs** in PRs when implementing decisions
-- **Update ADRs** with implementation lessons learned
-- **Flag changes** that don't follow documented decisions
+- **Check ADRs**: Are we following documented decisions?
+- **Update if needed**: Has the decision changed?
+- **Reference**: Link PRs to relevant ADRs
 
 ### **Release Planning**
-- **Review ADRs** for breaking changes
-- **Update documentation** based on ADR status
-- **Communicate changes** to users based on ADR rationale
+- **Review ADRs**: What decisions affect this release?
+- **Breaking changes**: Are they documented in ADRs?
+- **User impact**: What decisions affect users?
 
 ---
 
-*ADRs help our small team stay aligned on important decisions. Keep them simple, focused, and current. They're living documents that evolve with our understanding.*
+*ADRs help our small team stay aligned on important decisions. Keep them simple, current, and focused on why we made choices.*
+
+*For team collaboration, see [Team Roles](Team-Roles). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*

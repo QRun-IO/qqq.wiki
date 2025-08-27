@@ -41,12 +41,6 @@ Before contributing, ensure you have:
 ### **1. Issue Creation**
 Start by creating or finding an issue:
 
-```bash
-# Search existing issues first
-# Check if your idea is already being worked on
-# Look for issues labeled "good first issue" or "help wanted"
-```
-
 **Issue Types:**
 - **Bug Report**: Something isn't working as expected
 - **Feature Request**: New capability you'd like to see
@@ -98,369 +92,209 @@ setup-environments.sh --qqq
 mvn clean install
 ```
 
-**Required Setup:**
-- **Java 17+**: Required JDK version
-- **Maven 3.8+**: Build system
-- **QQQ Dev Tools**: Custom development utilities
-- **IDE Configuration**: IntelliJ settings and plugins
-
 ### **3. Branch Creation**
 Create a feature branch following QQQ's GitFlow:
 
 ```bash
-# Ensure you're on develop
+# Start from develop branch
 git checkout develop
 git pull upstream develop
 
 # Create feature branch
 git checkout -b feature/your-feature-name
 
-# For bug fixes
-git checkout -b fix/bug-description
-
-# For documentation
-git checkout -b docs/documentation-update
+# Or for bug fixes
+git checkout -b fix/issue-description
 ```
-
-**Branch Naming Conventions:**
-- **Features**: `feature/descriptive-name`
-- **Bug Fixes**: `fix/bug-description`
-- **Documentation**: `docs/documentation-update`
-- **Refactoring**: `refactor/component-name`
 
 ### **4. Development Process**
-Follow QQQ's development practices:
+Follow QQQ's development standards:
 
 ```bash
-# Make your changes following QQQ patterns
-# See [Feature Development](Feature-Development) for guidance
+# Make your changes
+# Follow QQQ code style and patterns
+# Write tests for new functionality
+# Update documentation as needed
 
-# Run quality checks frequently
+# Check code quality
 mvn checkstyle:check
 mvn test
+
+# Verify full build
 mvn clean install
-
-# Commit your changes
-git add .
-git commit -m "feat(core): add streaming action support
-
-- Implements new StreamingAction class
-- Adds streaming metadata to QInstance
-- Includes comprehensive test coverage
-- Follows QQQ naming conventions"
 ```
 
-**Development Standards:**
-- **Code Style**: Follow [Code Review Standards](Code-Review-Standards)
-- **Testing**: Meet 80% instruction, 95% class coverage
-- **Documentation**: Add Javadoc and update relevant wiki pages
-- **Patterns**: Use established QQQ patterns and interfaces
-
 ### **5. Testing Requirements**
-Ensure your contribution meets QQQ's testing standards:
+Ensure your changes meet QQQ's quality standards:
 
 ```bash
-# Run tests for your module
-mvn test -pl qqq-backend-core
+# Run tests with coverage
+mvn test jacoco:report
 
-# Check coverage
-mvn jacoco:report
+# Verify coverage thresholds
+mvn verify
 
 # Run integration tests
 mvn test -pl qqq-sample-project
-
-# Verify build
-mvn clean install
 ```
-
-**Testing Checklist:**
-- [ ] **Unit Tests**: All new functionality covered
-- [ ] **Integration Tests**: Cross-module functionality works
-- [ ] **Coverage Thresholds**: 80% instruction, 95% class
-- [ ] **Test Output**: Captured in files, not console
 
 ### **6. Pre-Submission Checklist**
-Before submitting your PR, verify:
+Before submitting your PR:
 
-```bash
-# Quality gates
-mvn checkstyle:check          # Code style passes
-mvn test                     # All tests pass
-mvn clean install            # Full build succeeds
-mvn jacoco:report           # Coverage meets thresholds
-
-# Git status
-git status                   # Clean working directory
-git log --oneline -5         # Review recent commits
-```
-
-**Pre-Submission Requirements:**
-- [ ] **Code Style**: Checkstyle passes with Kingsrook rules
-- [ ] **Tests**: All tests pass with adequate coverage
-- [ ] **Build**: Complete build succeeds without errors
-- [ ] **Documentation**: Javadoc and comments complete
-- [ ] **Copyright**: Kingsrook headers on all new files
+- [ ] **Code follows QQQ style** (Checkstyle passes)
+- [ ] **Tests pass** (All tests green)
+- [ ] **Coverage maintained** (80% instruction, 95% class)
+- [ ] **Documentation updated** (Code comments, wiki if needed)
+- [ ] **No breaking changes** (Unless intentional and documented)
+- [ ] **Commit messages follow conventions** (See below)
 
 ### **7. Pull Request Submission**
-Create a comprehensive PR:
+Submit your contribution:
 
 ```bash
-# Push your branch
+# Commit your changes
+git add .
+git commit -m "feat: add new streaming action capability
+
+- Implements StreamingAction for data stream processing
+- Adds QStreamingMetaData for configuration
+- Includes comprehensive test coverage
+- Updates documentation with usage examples"
+
+# Push to your fork
 git push origin feature/your-feature-name
 
-# Create PR on GitHub
-# Target: develop branch
-# Base: Kingsrook/qqq:develop
-```
-
-**PR Template:**
-```markdown
-## Summary
-Brief description of changes
-
-## Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Documentation update
-- [ ] Refactoring
-- [ ] Performance improvement
-
-## Testing
-- [ ] Unit tests added/updated
-- [ ] Integration tests pass
-- [ ] Coverage meets thresholds (80%/95%)
-- [ ] Manual testing completed
-
-## Related Issues
-Closes #[issue-number]
-Related to #[issue-number]
-
-## Checklist
-- [ ] Code follows QQQ style guidelines
-- [ ] Self-review completed
-- [ ] Documentation updated
-- [ ] No breaking changes (or documented)
+# Create PR to develop branch
+# Include:
+# - Clear description of changes
+# - Link to related issues
+# - Screenshots for UI changes
+# - Test results and coverage
 ```
 
 ## Code Review Process
 
 ### **Review Requirements**
-Every PR requires:
+All contributions require review:
 
-- **Automated Checks**: All CI checks must pass
-- **Code Review**: At least one team member approval
-- **Quality Gates**: Checkstyle, tests, coverage, build
-- **No Conflicts**: Must merge cleanly
+- **At least one approval** from QQQ team members
+- **All CI checks pass** (build, tests, coverage, style)
+- **No merge conflicts** with target branch
+- **Follows QQQ patterns** and standards
 
-### **Review Process**
-1. **Initial Review**: Team member reviews code quality and standards
-2. **Feedback**: Address any issues or suggestions
-3. **Updates**: Make requested changes and push updates
-4. **Final Review**: Final approval for merge
-5. **Merge**: PR merged to develop branch
+### **Review Feedback**
+Be responsive to review comments:
 
-### **Common Review Feedback**
-Be prepared to address:
+- **Address feedback promptly** and thoroughly
+- **Ask questions** if feedback isn't clear
+- **Update PR** based on review suggestions
+- **Resolve all comments** before merge
 
-- **Code Style**: Indentation, brace placement, naming
-- **Testing**: Coverage gaps, missing test cases
-- **Documentation**: Incomplete Javadoc or comments
-- **Patterns**: Not following QQQ conventions
-- **Performance**: Inefficient implementations
+### **Review Timeline**
+- **Initial review**: Within 2-3 business days
+- **Follow-up reviews**: Within 1-2 business days
+- **Merge**: After approval and all checks pass
 
 ## Issue Management
 
 ### **Bug Reports**
 When reporting bugs:
 
-**Before Submitting:**
-- Verify you're using the latest version
-- Check if the issue is already reported
-- Search documentation and existing issues
-- Try to reproduce the issue consistently
-
-**Good Bug Report:**
-- **Clear Title**: Descriptive issue summary
-- **Reproduction Steps**: Numbered steps to reproduce
-- **Expected vs Actual**: What should happen vs what does
-- **Environment**: OS, Java version, QQQ version
-- **Error Details**: Stack traces, logs, screenshots
+- **Be specific** about what's not working
+- **Include steps** to reproduce the issue
+- **Provide environment details** (QQQ version, Java version, OS)
+- **Attach logs** or error messages if available
+- **Check existing issues** to avoid duplicates
 
 ### **Feature Requests**
 When requesting features:
 
-**Before Submitting:**
-- Check if functionality already exists
-- Search existing issues for similar requests
-- Understand QQQ's scope and architecture
-- Consider if it benefits the broader community
-
-**Good Feature Request:**
-- **Use Case**: Clear description of the problem solved
-- **Proposed Solution**: How you envision it working
-- **Benefits**: Why this would be valuable
-- **Alternatives**: What you've already tried
-- **Scope**: Estimate of complexity and effort
+- **Explain the use case** and why it's needed
+- **Describe the desired behavior** clearly
+- **Consider alternatives** and trade-offs
+- **Provide examples** of how it would work
+- **Discuss impact** on existing functionality
 
 ## Documentation Contributions
 
 ### **Wiki Updates**
-Contribute to QQQ's documentation:
+Improving QQQ documentation:
 
-- **Accuracy**: Ensure information is current and correct
-- **Clarity**: Write in clear, technical language
-- **Examples**: Include practical code examples
-- **Links**: Connect related documentation pages
+- **Follow existing style** and structure
+- **Use clear, concise language**
+- **Include practical examples**
+- **Link to related content**
+- **Update outdated information**
 
-### **Code Documentation**
-Improve code documentation:
+### **Code Comments**
+Improving code documentation:
 
-- **Javadoc**: Add comprehensive method and class documentation
-- **Comments**: Use flower-box comments for complex logic
-- **Examples**: Include usage examples in comments
-- **API Docs**: Update OpenAPI specifications
+- **Follow QQQ comment standards** (see Code Review Standards)
+- **Explain complex logic** and business rules
+- **Document public APIs** with Javadoc
+- **Keep comments current** with code changes
 
 ## Community Guidelines
 
-### **Code of Conduct**
-QQQ follows the Golden Rule:
-- **Be Respectful**: Treat others as you want to be treated
-- **Be Helpful**: Support other contributors
-- **Be Professional**: Maintain professional communication
-- **Be Inclusive**: Welcome diverse perspectives
-
 ### **Communication**
-Effective communication practices:
+- **Be respectful** and constructive
+- **Ask questions** when you need help
+- **Share knowledge** and help others
+- **Follow QQQ's code of conduct**
 
-- **Issues**: Use clear, descriptive language
-- **PRs**: Provide comprehensive descriptions and context
-- **Reviews**: Give constructive, specific feedback
-- **Discussions**: Engage respectfully in issue discussions
-
-### **Getting Help**
-When you need assistance:
-
-- **Documentation**: Start with the wiki and code comments
-- **Issues**: Search existing issues for similar problems
-- **Team**: Ask questions in issue discussions
-- **Code Examples**: Study existing implementations
+### **Collaboration**
+- **Work together** on complex features
+- **Share progress** and challenges
+- **Help review** other contributions
+- **Mentor new contributors**
 
 ## Release Process
 
-### **Contribution Lifecycle**
-Your contribution follows this path:
+### **Contribution Integration**
+Your contributions become part of QQQ:
 
-1. **Development**: Work on feature branch
-2. **Review**: PR review and approval
-3. **Merge**: Merged to develop branch
-4. **Testing**: CI/CD testing and validation
-5. **Release**: Included in next release cycle
-6. **Distribution**: Published to Maven Central
+- **Feature branches** merge to `develop`
+- **Release branches** merge to `main`
+- **Version bumps** follow semantic versioning
+- **Release notes** credit contributors
 
-### **Version Management**
-QQQ uses semantic versioning:
+### **Recognition**
+Contributors are recognized:
 
-- **Patch (X.Y.Z+1)**: Bug fixes and minor improvements
-- **Minor (X.Y+1.0)**: New features, backward compatible
-- **Major (X+1.0.0)**: Breaking changes
-
-### **Release Timeline**
-- **SNAPSHOT**: Continuous development on develop branch
-- **Release Candidate**: Stabilization on release branches
-- **Production**: Stable releases on main branch
-
-## Recognition and Attribution
-
-### **Contributor Recognition**
-Your contributions are valued:
-
-- **Commit History**: Your commits are preserved in Git
-- **Release Notes**: Contributions acknowledged in releases
-- **Contributor List**: Recognition in project documentation
-- **Community**: Build reputation in the QQQ community
-
-### **License Agreement**
-By contributing to QQQ:
-
-- **Ownership**: You retain copyright to your contributions
-- **License**: Contributions licensed under AGPL-3.0
-- **Warranty**: No warranty provided for contributions
-- **Compatibility**: Ensure compatibility with existing license
+- **GitHub contributors** list
+- **Release notes** acknowledgments
+- **Community recognition** for significant contributions
+- **Potential team membership** for active contributors
 
 ## Getting Involved
 
 ### **Ways to Contribute**
-Start with what interests you:
+- **Start small**: Fix typos, improve documentation
+- **Report issues**: Help identify problems
+- **Suggest improvements**: Share ideas and feedback
+- **Code contributions**: Implement features and fixes
+- **Community support**: Help other contributors
 
-- **Beginner**: Documentation, testing, bug fixes
-- **Intermediate**: Feature implementations, improvements
-- **Advanced**: Architecture changes, new modules
-- **Expert**: Core framework enhancements, performance
-
-### **Community Building**
-Help grow the QQQ community:
-
-- **Share Knowledge**: Help other contributors
-- **Documentation**: Improve guides and examples
-- **Testing**: Report bugs and test fixes
-- **Advocacy**: Promote QQQ in your networks
-
-### **Long-term Involvement**
-Consider deeper involvement:
-
-- **Regular Contributions**: Maintain ongoing participation
-- **Review Process**: Help review other contributions
-- **Architecture**: Participate in design discussions
-- **Leadership**: Take on maintainer responsibilities
+### **Getting Help**
+- **Ask questions** in issues or discussions
+- **Review existing code** to understand patterns
+- **Study documentation** and examples
+- **Join community** discussions and meetings
 
 ## Troubleshooting
 
 ### **Common Issues**
+- **Build failures**: Check Java version, Maven version, dependencies
+- **Test failures**: Review test output, check environment setup
+- **Style violations**: Run Checkstyle locally, fix formatting issues
+- **Coverage failures**: Add tests for uncovered code paths
 
-#### **Build Failures**
-```bash
-# Check Java version
-java -version  # Should be 17+
-
-# Verify Maven
-mvn -version   # Should be 3.8+
-
-# Clean and rebuild
-mvn clean install
-
-# Check specific module
-mvn clean install -pl qqq-backend-core
-```
-
-#### **Test Failures**
-```bash
-# Run tests with output
-mvn test -DtestOutputToFile=false
-
-# Check coverage
-mvn jacoco:report
-
-# Run specific test
-mvn test -Dtest=ClassName#methodName
-```
-
-#### **Style Issues**
-```bash
-# Check code style
-mvn checkstyle:check
-
-# Import IDE settings
-# Use Kingsrook_Code_Style.xml and Kingsrook_Copyright_Profile.xml
-```
-
-### **Getting Help**
-When you're stuck:
-
-1. **Search Issues**: Look for similar problems
-2. **Check Documentation**: Review relevant wiki pages
-3. **Ask Questions**: Create an issue for help
-4. **Team Support**: Reach out to maintainers
+### **Getting Unstuck**
+- **Search existing issues** for similar problems
+- **Check documentation** and examples
+- **Ask for help** in issues or discussions
+- **Start with simple changes** to build confidence
 
 ---
 
-*QQQ thrives on community contributions. Follow these guidelines to make your contributions successful and help improve the framework for everyone.*
+*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards).*
