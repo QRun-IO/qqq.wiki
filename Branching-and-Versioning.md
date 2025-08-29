@@ -143,9 +143,10 @@ PATCH bumps only come from hotfixes.
   something’s wrong.
 - **Version management**: Use `versions-maven-plugin` in CI to set versions
   automatically.
-- **Commits**: Use Conventional Commits with the standard types: `feat`, `fix`,
-  `perf`, `refactor`, `chore`, `docs`, `test`. Scopes are optional but
-  encouraged (for example, `feat(core): ...`).
+- **Commits**: Use [Conventional 
+  Commits](https://www.conventionalcommits.org/en/v1.0.0/) with the standard 
+  types: `feat`, `fix`, `perf`, `refactor`, `chore`, `docs`, `test`. Scopes 
+  are optional but encouraged (for example, `feat(core): ...`).
 - **Tags**: Must be exactly `vX.Y.Z`. Let CI create them, don’t do it by hand.
 
 ---
