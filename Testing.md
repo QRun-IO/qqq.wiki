@@ -323,6 +323,8 @@ ls -la target/surefire-reports/
 - **Clean Setup**: Use @BeforeEach and @AfterEach properly
 - **Update Tests**: Keep tests current with code changes
 
----
+## See Also
 
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards). For build process, see [Building Locally](Building-Locally).*
+- [Developer Onboarding](Developer-Onboarding) - Development setup
+- [Code Review Standards](Code-Review-Standards) - Code standards
+- [Building Locally](Building-Locally) - Build process

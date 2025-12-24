@@ -213,6 +213,8 @@ mvn clean install -T 1C
 mvn clean install -o
 ```
 
----
+## See Also
 
-*For module details, see [Core Modules](Core-Modules). For development setup, see [Developer Onboarding](Developer-Onboarding). For testing requirements, see [Testing](Testing).*
+- [Core Modules](Core-Modules) - Module details
+- [Developer Onboarding](Developer-Onboarding) - Full setup guide
+- [Testing](Testing) - Testing requirements

@@ -271,8 +271,8 @@ git push origin hotfix/1.5.2
 - **Use descriptive names** for release branches
 - **Coordinate with team** on release timing
 
----
+## See Also
 
-*QQQ's release process balances automation with team control. Let CI/CD handle the mechanics while the team focuses on quality and user experience.*
-
-*For versioning details, see [Branching & Versioning](Branching-and-Versioning). For team process, see [Team Roles](Team-Roles). For versioning policy, see [Semantic Versioning Policy](Semantic-Versioning-Policy).*
+- [Branching & Versioning](Branching-and-Versioning) - Branching strategy
+- [Team Roles](Team-Roles) - Team responsibilities
+- [Semantic Versioning Policy](Semantic-Versioning-Policy) - Version numbering

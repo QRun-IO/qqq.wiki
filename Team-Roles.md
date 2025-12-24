@@ -148,6 +148,7 @@ graph TB
 4. **Implement incrementally** with small PRs
 5. **Review and iterate** based on feedback
 
----
+## See Also
 
-*QQQ is built by a small, collaborative team. We keep it simple: discuss big changes, review each other's code, and maintain quality standards together.*
+- [Contribution Guidelines](Contribution-Guidelines) - How to contribute
+- [Code Review Standards](Code-Review-Standards) - Review process

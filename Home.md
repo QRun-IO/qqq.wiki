@@ -1,51 +1,47 @@
 # QQQ
 
-QQQ is a **Low-code Application Framework for Engineers**. It's built for rapid development of admin panels, data-driven apps, and custom dashboards.
+Metadata-driven application framework for building business software in Java.
 
 ## What QQQ Does
 
-QQQ gives you a complete framework for building business applications without starting from scratch. You define your data models, business logic, and UI through configuration and metadata - then QQQ handles the heavy lifting.
+Define data models, business logic, and UI through configuration and metadata. QQQ generates the REST APIs, admin dashboard, and database operations.
 
-**Core Capabilities:**
-- **Data Management**: RDBMS, filesystem, MongoDB, SQLite support
-- **Business Logic**: Actions, processes, automation, scheduled jobs
-- **User Interface**: React dashboard with Material-UI components
-- **API Layer**: REST endpoints, CLI tools, Lambda functions
-- **Extensibility**: Custom modules, widgets, and integrations
+**Capabilities:**
+- **Data Management** - RDBMS, filesystem, MongoDB, SQLite backends
+- **Business Logic** - Actions, processes, automation, scheduled jobs
+- **User Interface** - React dashboard with Material-UI
+- **API Layer** - REST endpoints, CLI tools, Lambda functions
 
-## System Architecture
+## Architecture
 
-```mermaid
-graph LR
-    subgraph "Frontend"
-        A[React Dashboard<br/>Material-UI]
-    end
-    
-    subgraph "Middleware"
-        B[Javalin HTTP Server<br/>PicoCLI Commands<br/>Lambda Functions]
-    end
-    
-    subgraph "Backend"
-        C[Core Framework<br/>RDBMS Module<br/>Filesystem Module<br/>MongoDB Module]
-    end
-    
-    A <--> B
-    B <--> C
+```
+Frontend          Middleware              Backend
+─────────────────────────────────────────────────────
+React Dashboard   Javalin HTTP Server     Core Framework
+Material-UI       PicoCLI Commands        RDBMS Module
+                  Lambda Functions        Filesystem Module
+                                          MongoDB Module
 ```
 
 ## Quick Start
 
-1. **Build locally**: `mvn clean install` (see [Building Locally](Building-Locally))
-2. **Run sample**: `qqq-sample-project` shows a complete working app
-3. **Extend**: Add your own modules, actions, and UI components
+```bash
+# Build
+mvn clean install
 
-## Getting Help
+# Run sample project
+cd qqq-sample-project
+mvn exec:java
+```
 
-- **Architecture**: [High-Level Architecture](High-Level-Architecture)
-- **Development**: [Building Locally](Building-Locally), [Developer Onboarding](Developer-Onboarding)
-- **Workflow**: [Branching & Versioning](Branching-and-Versioning)
-- **Releases**: [Release Flow](Release-Flow)
+See [Building Locally](Building-Locally) for details.
 
----
+## Documentation
 
-*QQQ is built by [Kingsrook](https://qrun.io) - making engineers more productive.*
+| Topic | Page |
+|-------|------|
+| Architecture | [High-Level Architecture](High-Level-Architecture) |
+| Modules | [Core Modules](Core-Modules) |
+| Development | [Developer Onboarding](Developer-Onboarding) |
+| Releases | [Release Flow](Release-Flow) |
+| Contributing | [Contribution Guidelines](Contribution-Guidelines) |

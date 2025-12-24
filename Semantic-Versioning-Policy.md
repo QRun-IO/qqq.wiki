@@ -80,6 +80,7 @@ public class OldClass {
 }
 ```
 
----
+## See Also
 
-*This policy defines when to bump version numbers. For workflow details, see [Release Flow](Release-Flow). For branching strategy, see [Branching & Versioning](Branching-and-Versioning).*
+- [Release Flow](Release-Flow) - Release workflow
+- [Branching & Versioning](Branching-and-Versioning) - Branching strategy

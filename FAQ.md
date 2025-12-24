@@ -308,8 +308,7 @@ Documentation contributions are welcome:
 - **Follow guidelines**: Read [Contribution Guidelines](Contribution-Guidelines)
 - **Ask questions**: We're here to help you succeed
 
----
+## See Also
 
-*This FAQ covers the most common questions about QQQ. If you don't find your answer here, check the other wiki pages or ask the community.*
-
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For troubleshooting, see [Common Errors](Common-Errors).*
+- [Developer Onboarding](Developer-Onboarding) - Development setup
+- [Common Errors](Common-Errors) - Troubleshooting

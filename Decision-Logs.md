@@ -186,8 +186,8 @@ Maintain `docs/decisions/README.md` with:
 - **Breaking changes**: Are they documented in ADRs?
 - **User impact**: What decisions affect users?
 
----
+## See Also
 
-*ADRs help our small team stay aligned on important decisions. Keep them simple, current, and focused on why we made choices.*
-
-*For team collaboration, see [Team Roles](Team-Roles). For contribution process, see [Contribution Guidelines](Contribution-Guidelines). For architecture details, see [High-Level Architecture](High-Level-Architecture).*
+- [Team Roles](Team-Roles) - Team structure
+- [Contribution Guidelines](Contribution-Guidelines) - PR process
+- [High-Level Architecture](High-Level-Architecture) - Architecture

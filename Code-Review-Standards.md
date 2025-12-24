@@ -1,14 +1,6 @@
 # Code Review Standards
 
-QQQ enforces strict code quality standards through automated tools and manual review. This document covers what reviewers expect and what authors must deliver.
-
-## Quick Links
-
-- [Home](Home)
-- [Developer Onboarding](Developer-Onboarding)
-- [Testing](Testing)
-- [Building Locally](Building-Locally)
-- [Contribution Guidelines](Contribution-Guidelines)
+What reviewers expect and what authors must deliver.
 
 ## Quality Gates
 
@@ -294,8 +286,8 @@ QQQ provides IDE configuration files:
 - **Configuration**: Use `qqq/checkstyle/config.xml`
 - **Real-time**: Checkstyle runs as you type
 
----
+## See Also
 
-*QQQ's code review standards ensure consistent quality and maintainability. Follow these guidelines to make your contributions successful.*
-
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For testing requirements, see [Testing](Testing). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*
+- [Developer Onboarding](Developer-Onboarding) - Development setup
+- [Testing](Testing) - Testing requirements
+- [Contribution Guidelines](Contribution-Guidelines) - PR process

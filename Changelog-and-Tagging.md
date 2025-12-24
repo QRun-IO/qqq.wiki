@@ -322,8 +322,8 @@ git push origin v1.5.0
 # Update CHANGELOG.md and commit
 ```
 
----
+## See Also
 
-*Good changelogs and tagging help users understand what changed and why. Follow conventions consistently and keep documentation current.*
-
-*For release workflow, see [Release Flow](Release-Flow). For versioning policy, see [Semantic Versioning Policy](Semantic-Versioning-Policy). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*
+- [Release Flow](Release-Flow) - Release workflow
+- [Semantic Versioning Policy](Semantic-Versioning-Policy) - Version numbering
+- [Contribution Guidelines](Contribution-Guidelines) - PR process

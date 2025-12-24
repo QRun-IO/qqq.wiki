@@ -296,6 +296,8 @@ Contributors are recognized:
 - **Ask for help** in issues or discussions
 - **Start with simple changes** to build confidence
 
----
+## See Also
 
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For code standards, see [Code Review Standards](Code-Review-Standards). For team collaboration, see [Team Roles](Team-Roles).*
+- [Developer Onboarding](Developer-Onboarding) - Development setup
+- [Code Review Standards](Code-Review-Standards) - Code standards
+- [Team Roles](Team-Roles) - Team structure

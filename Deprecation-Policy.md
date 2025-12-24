@@ -311,8 +311,7 @@ public void vulnerableMethod()
 }
 ```
 
----
+## See Also
 
-*QQQ's deprecation policy balances API evolution with user stability. Plan migrations early and communicate clearly to ensure smooth transitions.*
-
-*For versioning details, see [Semantic Versioning Policy](Semantic-Versioning-Policy). For release process, see [Release Flow](Release-Flow).*
+- [Semantic Versioning Policy](Semantic-Versioning-Policy) - Version numbering
+- [Release Flow](Release-Flow) - Release process

@@ -305,6 +305,8 @@ public void testNewModuleIntegration()
 - **Documentation**: Update wiki and user guides
 - **Migration Support**: Help users adopt new features
 
----
+## See Also
 
-*For development setup, see [Developer Onboarding](Developer-Onboarding). For testing strategy, see [Testing](Testing). For contribution process, see [Contribution Guidelines](Contribution-Guidelines).*
+- [Developer Onboarding](Developer-Onboarding) - Development setup
+- [Testing](Testing) - Testing strategy
+- [Contribution Guidelines](Contribution-Guidelines) - PR process
