@@ -53,17 +53,22 @@ QQQ uses Architecture Decision Records (ADRs) to document important technical de
 - **Decision**: Whoever cares most makes the final call
 - **Documentation**: Update status and add lessons learned
 
+## ADR Index
+
+| ADR | Title | Status | Date |
+|-----|-------|--------|------|
+| [ADR-001](ADR-001-Pluggable-Themes) | Pluggable Themes for Material Dashboard | Accepted | 2024-12-28 |
+
 ## ADR Template
 
 ### **File Naming**
-```
-docs/decisions/ADR-XXX-short-title.md
-```
+
+ADRs are wiki pages named: `ADR-XXX-Short-Title.md`
 
 **Examples:**
-- `ADR-001-maven-module-structure.md`
-- `ADR-002-javalin-http-server.md`
-- `ADR-003-rdbms-backend-interface.md`
+- `ADR-001-Pluggable-Themes.md`
+- `ADR-002-Maven-Module-Structure.md`
+- `ADR-003-Javalin-HTTP-Server.md`
 
 ### **Template Content**
 ```markdown
@@ -128,26 +133,15 @@ docs/decisions/ADR-XXX-short-title.md
 
 ## Managing ADRs
 
-### **File Organization**
-```
-docs/decisions/
-├── ADR-001-maven-module-structure.md
-├── ADR-002-javalin-http-server.md
-├── ADR-003-rdbms-backend-interface.md
-└── README.md
-```
+### **Wiki Organization**
+
+All ADRs live in the wiki as pages named `ADR-XXX-Short-Title`. The [ADR Index](#adr-index) above tracks all decisions.
 
 ### **Status Tracking**
 - **Proposed**: Under discussion
 - **Accepted**: Decision made, ready to implement
 - **Superseded**: Replaced by newer decision
 - **Deprecated**: No longer relevant
-
-### **Index File**
-Maintain `docs/decisions/README.md` with:
-- List of all ADRs
-- Current status
-- Quick reference by topic
 
 ## Best Practices
 
