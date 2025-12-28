@@ -41,6 +41,7 @@
 * [Contribution Guidelines](Contribution-Guidelines)
 * [Team Roles](Team-Roles)
 * [Decision Logs](Decision-Logs)
+* [Project Management](Project-Management)
 
 ## Reference
 
