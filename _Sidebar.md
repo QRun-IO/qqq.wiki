@@ -19,6 +19,10 @@
 * [Code Review Standards](Code-Review-Standards)
 * [Testing](Testing)
 
+## Features
+
+* [Pluggable Themes](Feature-Pluggable-Themes)
+
 ## Releases
 
 * [Release Flow](Release-Flow)
