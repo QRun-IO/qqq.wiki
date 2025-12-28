@@ -16,6 +16,7 @@
 
 * [Branching & Versioning](Branching-and-Versioning)
 * [Feature Development](Feature-Development)
+* [Bug Process](Bug-Process)
 * [Code Review Standards](Code-Review-Standards)
 * [Testing](Testing)
 
