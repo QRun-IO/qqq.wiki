@@ -8,11 +8,11 @@ Welcome to QQQ framework development. This guide gets you from zero to contribut
 - **macOS** (QQQ dev tools are macOS-optimized)
 - **Java 17+** JDK
 - **Maven 3.8+**
-- **Git** with SSH access to Kingsrook repositories
+- **Git** with SSH access to QRun-IO repositories
 - **Homebrew** for package management
 
 ### **Accounts & Access**
-- **GitHub**: Access to Kingsrook repositories
+- **GitHub**: Access to QRun-IO repositories
 - **1Password**: For development environment secrets
 - **CircleCI**: For CI/CD pipeline access
 
@@ -20,7 +20,7 @@ Welcome to QQQ framework development. This guide gets you from zero to contribut
 
 ### **1. Clone QQQ Repository**
 ```bash
-git clone git@github.com:Kingsrook/qqq.git
+git clone git@github.com:QRun-IO/qqq.git
 cd qqq
 ```
 

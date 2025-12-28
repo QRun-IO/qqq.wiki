@@ -41,7 +41,7 @@ Yes! QQQ is open source and welcomes contributions from the community. See [Cont
 ### **How do I build QQQ from source?**
 ```bash
 # Clone repository
-git clone git@github.com:Kingsrook/qqq.git
+git clone git@github.com:QRun-IO/qqq.git
 cd qqq
 
 # Install QQQ dev tools

@@ -81,7 +81,7 @@ git clone git@github.com:YOUR_USERNAME/qqq.git
 cd qqq
 
 # Add upstream remote
-git remote add upstream git@github.com:Kingsrook/qqq.git
+git remote add upstream git@github.com:QRun-IO/qqq.git
 
 # Install QQQ development tools
 ./qqq-dev-tools/install.sh
