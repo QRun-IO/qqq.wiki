@@ -2,6 +2,20 @@
 
 Welcome to QQQ framework development. This guide gets you from zero to contributing in one session.
 
+## Onboarding Checklist
+
+Use this checklist to track your setup progress:
+
+- [ ] **Prerequisites**: Java 17+, Maven 3.8+, Git with SSH access, Homebrew
+- [ ] **Accounts**: GitHub (QRun-IO access), 1Password, CircleCI
+- [ ] **Clone repo**: `git clone git@github.com:QRun-IO/qqq.git`
+- [ ] **Install dev tools**: `./qqq-dev-tools/install.sh`
+- [ ] **Configure environment**: `setup-environments.sh --qqq`
+- [ ] **Import IDE settings**: Code style, copyright profile, live templates
+- [ ] **Install plugin**: Kingsrook Commentator (IntelliJ)
+- [ ] **First build**: `mvn clean install` passes
+- [ ] **Explore**: Run sample project, review codebase structure
+
 ## Prerequisites
 
 ### **System Requirements**
