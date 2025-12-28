@@ -20,6 +20,10 @@
 * [Code Review Standards](Code-Review-Standards)
 * [Testing](Testing)
 
+## QBits
+
+* [QBit Development](QBit-Development)
+
 ## Features
 
 * [Pluggable Themes](Feature-Pluggable-Themes)
