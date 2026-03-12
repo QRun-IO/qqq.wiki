@@ -36,6 +36,7 @@
 ## Releases
 
 * [Release Flow](Release-Flow)
+* [CI/CD Setup with qqq-orb](CI-CD-Setup)
 * [Semantic Versioning](Semantic-Versioning-Policy)
 * [Changelog & Tagging](Changelog-and-Tagging)
 * [Deprecation Policy](Deprecation-Policy)

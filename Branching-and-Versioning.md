@@ -136,18 +136,22 @@ PATCH bumps only come from hotfixes.
 
 ## Tooling
 
-- **CI/CD**: CircleCI builds PRs and protected branches, enforces checks, and
-  runs releases.
-- **Artifact repository**: Maven Central.
+- **CI/CD**: CircleCI with the [qqq-orb](https://github.com/QRun-IO/qqq-orb).
+  The orb provides pre-built jobs for building, testing, versioning, and
+  publishing. See [CI/CD Setup with qqq-orb](CI-CD-Setup) for configuration.
+- **Artifact repository**: Maven Central (Maven projects), NPM (Node.js packages).
 - **Group coordinates**: `com.kingsrook.qqq`. If you see a different GroupId,
   something’s wrong.
-- **Version management**: Use `versions-maven-plugin` in CI to set versions
-  automatically.
-- **Commits**: Use [Conventional 
-  Commits](https://www.conventionalcommits.org/en/v1.0.0/) with the standard 
-  types: `feat`, `fix`, `perf`, `refactor`, `chore`, `docs`, `test`. Scopes 
+- **Version management**: The orb’s `calculate_version.sh` automatically
+  determines the correct version based on branch name and current `pom.xml`.
+  Uses `versions-maven-plugin` to apply changes. You never need to edit
+  versions manually.
+- **Commits**: Use [Conventional
+  Commits](https://www.conventionalcommits.org/en/v1.0.0/) with the standard
+  types: `feat`, `fix`, `perf`, `refactor`, `chore`, `docs`, `test`. Scopes
   are optional but encouraged (for example, `feat(core): ...`).
-- **Tags**: Must be exactly `vX.Y.Z`. Let CI create them, don’t do it by hand.
+- **Tags**: Must be exactly `vX.Y.Z`. CI creates them automatically on
+  production and hotfix releases. Don’t create version tags by hand.
 
 ---
 

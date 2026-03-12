@@ -1,10 +1,13 @@
 # Release Flow
 
-QQQ's release process is fully automated through CircleCI, following GitFlow principles. This guide covers the end-to-end release workflow for our small team.
+QQQ's release process is fully automated through CircleCI and the [qqq-orb](https://github.com/QRun-IO/qqq-orb), following GitFlow principles. This guide covers the end-to-end release workflow.
+
+For CI/CD configuration details (how to set up your `.circleci/config.yml`), see [CI/CD Setup with qqq-orb](CI-CD-Setup).
 
 ## Quick Links
 
 - [Home](Home)
+- [CI/CD Setup with qqq-orb](CI-CD-Setup)
 - [Branching & Versioning](Branching-and-Versioning)
 - [Team Roles](Team-Roles)
 - [Changelog & Tagging](Changelog-and-Tagging)
@@ -12,7 +15,7 @@ QQQ's release process is fully automated through CircleCI, following GitFlow pri
 
 ## Release Overview
 
-QQQ uses **automated CI/CD** with **manual release branch creation**. The process is:
+QQQ uses **automated CI/CD** with **manual release branch creation**. Every push triggers the appropriate qqq-orb job based on the branch name:
 
 ```mermaid
 graph LR
@@ -20,10 +23,10 @@ graph LR
     B --> C[Release Candidate<br/>Automated RC.n]
     C --> D[Main Branch<br/>Production Release]
     D --> E[Maven Central<br/>Public Distribution]
-    
+
     F[Hotfix Branch<br/>Urgent Fixes] --> G[Patch Release<br/>Automated]
     G --> E
-    
+
     style A fill:#e1f5fe
     style B fill:#fff3e0
     style C fill:#f3e5f5
@@ -37,59 +40,61 @@ graph LR
 
 ### **1. Development Snapshots (develop branch)**
 - **Trigger**: Every push to `develop`
-- **Version**: `X.Y.Z-SNAPSHOT`
-- **Purpose**: Nightly builds for developers
-- **Publishing**: Maven Central snapshots repository
-- **Automation**: Fully automated via CircleCI
+- **Orb job**: `qqq-orb/mvn_publish` with `branch_type: snapshot`
+- **Version**: `X.Y.Z-SNAPSHOT` (calculated automatically)
+- **Publishes to**: Maven Central snapshots repository
+- **GitHub Release**: No
 
 ### **2. Release Candidates (release/* branches)**
-- **Trigger**: Manual creation of `release/X.Y` branch
-- **Version**: `X.Y.0-RC.n` (increments automatically)
-- **Purpose**: QA testing and stakeholder review
-- **Publishing**: Maven Central releases repository
-- **Automation**: Fully automated via CircleCI
+- **Trigger**: Push to `release/X.Y` branch
+- **Orb job**: `qqq-orb/mvn_publish` with `branch_type: release_candidate`
+- **Version**: `X.Y.0-RC.N` (increments automatically on each push)
+- **Publishes to**: Maven Central releases repository
+- **GitHub Release**: No (created when merged to main)
 
 ### **3. Production Releases (main branch)**
 - **Trigger**: Merge `release/X.Y` into `main`
-- **Version**: `X.Y.0` (stable)
-- **Purpose**: Production deployment
-- **Publishing**: Maven Central releases repository
-- **Automation**: Fully automated via CircleCI
+- **Orb job**: `qqq-orb/mvn_publish` with `branch_type: release`
+- **Version**: `X.Y.0` (stable, from git tag)
+- **Publishes to**: Maven Central releases repository
+- **GitHub Release**: Yes (auto-generated release notes)
+- **Git tag**: `vX.Y.0` (created and pushed automatically)
 
 ### **4. Hotfix Releases (hotfix/* branches)**
-- **Trigger**: Manual creation of `hotfix/X.Y.Z` branch
+- **Trigger**: Push to `hotfix/*` branch, then merge to `main`
+- **Orb job**: `qqq-orb/mvn_publish` with `branch_type: hotfix`
 - **Version**: `X.Y.(Z+1)` (patch increment)
-- **Purpose**: Critical bug fixes and security patches
-- **Publishing**: Maven Central releases repository
-- **Automation**: Fully automated via CircleCI
+- **Publishes to**: Maven Central releases repository
+- **GitHub Release**: Yes
+- **Git tag**: `vX.Y.(Z+1)` (created and pushed automatically)
 
 ## Release Workflow
 
-### **Step 1: Prepare Release (Manual)**
-When ready to release, create a release branch:
+### **Step 1: Prepare Release**
+
+Ensure `develop` is green and all features for this release are merged:
 
 ```bash
-# Ensure develop is stable
 git checkout develop
 git pull origin develop
 
-# Create release branch
-git checkout -b release/1.5.0
-git push origin release/1.5.0
+# Create release branch (use X.Y format, not X.Y.Z)
+git checkout -b release/1.5
+git push origin release/1.5
 ```
 
-**What Happens Next:**
-- CircleCI automatically detects the `release/*` branch
-- Runs `release_candidate` workflow
-- Calculates version: `1.5.0-RC.1`
-- Publishes to Maven Central releases repository
-- Creates RC artifacts for testing
+**What CI does automatically:**
+1. The qqq-orb's `publish_release_candidate` workflow triggers
+2. `calculate_version.sh` reads `pom.xml`, detects `release/1.5` branch, sets version to `1.5.0-RC.1`
+3. Builds, runs all tests, deploys `1.5.0-RC.1` to Maven Central
 
-### **Step 2: Test Release Candidate (Manual)**
-Test the RC build:
+**Important**: The release branch must be named `release/X.Y` (e.g., `release/1.5`), not `release/X.Y.Z`. The patch version is always `0` for initial releases.
 
-```bash
-# Use RC version in your project
+### **Step 2: Test Release Candidate**
+
+Test the RC build in a downstream project:
+
+```xml
 <dependency>
     <groupId>com.kingsrook.qqq</groupId>
     <artifactId>qqq-backend-core</artifactId>
@@ -98,181 +103,148 @@ Test the RC build:
 ```
 
 **Testing Checklist:**
-- [ ] **Functionality**: All features work as expected
-- [ ] **Integration**: Modules work together properly
-- [ ] **Performance**: No regression in performance
-- [ ] **Documentation**: Release notes are accurate
+- [ ] All features work as expected
+- [ ] Module integration is correct
+- [ ] No performance regression
+- [ ] Release notes are accurate
 
-### **Step 3: Iterate if Needed (Manual)**
-If issues found, fix and push updates:
+### **Step 3: Iterate if Needed**
 
-```bash
-# Make fixes on release branch
-git add .
-git commit -m "fix: resolve RC testing issues"
-git push origin release/1.5.0
-
-# CircleCI automatically creates RC.2
-# Version becomes 1.5.0-RC.2
-```
-
-**Iteration Process:**
-- Fix issues on release branch
-- Push changes to trigger new RC
-- Test each RC version
-- Repeat until stable
-
-### **Step 4: Finalize Release (Manual)**
-When RC is stable, merge to main:
+If issues are found, fix them on the release branch:
 
 ```bash
-# Merge release branch to main
-git checkout main
-git merge release/1.5.0
-git push origin main
-
-# Delete release branch
-git branch -d release/1.5.0
-git push origin --delete release/1.5.0
+git checkout release/1.5
+# make fixes
+git commit -m "fix: resolve null pointer in query filter"
+git push origin release/1.5
 ```
 
-**What Happens Next:**
-- CircleCI runs `production_release` workflow
-- Creates final version `1.5.0`
-- Publishes to Maven Central releases
-- Creates GitHub release with changelog
-- Tags the release in Git
+CI automatically builds and publishes `1.5.0-RC.2`. Each push increments the RC number.
 
-### **Step 5: Post-Release (Automatic)**
-CircleCI handles post-release tasks:
+### **Step 4: Finalize Release**
 
-- **Maven Central**: Artifacts published and indexed
-- **GitHub Release**: Release notes and downloads created
-- **Git Tags**: Version tags created and pushed
-- **Changelog**: Updated with release information
+When the RC is stable, merge to main and tag:
+
+```bash
+# Merge release branch to main and create the version tag
+git checkout main && git pull
+git merge release/1.5
+git tag v1.5.0
+git push origin main v1.5.0
+```
+
+**What CI does automatically:**
+1. The `v1.5.0` tag push triggers the `publish_release` workflow
+2. `calculate_version.sh` reads the tag, sets `pom.xml` version to `1.5.0`
+3. Builds, tests, publishes `1.5.0` to Maven Central
+4. Creates GitHub Release with auto-generated notes
+
+**Important**: Create the tag before pushing. The `publish_release` workflow is triggered by the tag push, and the version is read from the tag name.
+
+### **Step 5: Post-Release Cleanup**
+
+Merge the release branch back into develop and clean up:
+
+```bash
+# Merge back into develop so develop gets any RC fixes
+git checkout develop && git pull
+git merge release/1.5
+git push origin develop
+
+# Delete the release branch
+git branch -d release/1.5
+git push origin --delete release/1.5
+```
+
+After the merge to develop, CI recalculates the version. If it detects the merge from a release branch, it bumps develop to `1.6.0-SNAPSHOT` (next minor).
 
 ## Hotfix Workflow
 
-### **Emergency Fixes**
 For critical issues in production:
 
 ```bash
-# Create hotfix branch from main
-git checkout main
-git pull origin main
+# 1. Create hotfix branch from main
+git checkout main && git pull
 git checkout -b hotfix/1.5.1
+git push origin hotfix/1.5.1
+
+# 2. Fix the issue
+git commit -m "fix: critical auth token validation bypass"
 git push origin hotfix/1.5.1
 ```
 
-**Hotfix Process:**
-- Fix critical issue on hotfix branch
-- CircleCI automatically creates patch version
-- Test the hotfix thoroughly
-- Merge to main and develop branches
-- Delete hotfix branch
-
-## Version Management
-
-### **Automatic Version Calculation**
-CircleCI uses `calculate-version.sh` to determine versions:
+CI automatically calculates version `1.5.1`, builds, tests, and publishes.
 
 ```bash
-# Branch-based versioning
-develop → X.Y.Z-SNAPSHOT
-release/X.Y → X.Y.0-RC.n
-main → X.Y.0
-hotfix/X.Y.Z → X.Y.(Z+1)
+# 3. When verified, merge to main and tag
+git checkout main && git merge hotfix/1.5.1
+git tag v1.5.1
+git push origin main v1.5.1
+
+# 4. Merge back to develop
+git checkout develop && git merge hotfix/1.5.1
+git push origin develop
+
+# 5. Clean up
+git branch -d hotfix/1.5.1
+git push origin --delete hotfix/1.5.1
 ```
 
-### **Version Bump Rules**
-- **SNAPSHOT**: Every push to develop
-- **RC**: Every push to release branch
-- **Production**: Merge to main
-- **Hotfix**: Every push to hotfix branch
+The `v1.5.1` tag push triggers the `publish_release` workflow, which creates the GitHub Release.
 
-### **Manual Version Override**
-Override automatic versioning if needed:
+## Version Calculation
 
-```bash
-# Set specific version in CircleCI
-# Environment variable: VERSION_OVERRIDE=1.5.0
-```
+The qqq-orb's `calculate_version.sh` handles all version management. You never need to manually edit `pom.xml` versions.
+
+| Branch | Version Pattern | Example |
+|--------|----------------|---------|
+| `develop` | `X.Y.Z-SNAPSHOT` | `1.5.0-SNAPSHOT` |
+| `release/X.Y` (1st push) | `X.Y.0-RC.1` | `1.5.0-RC.1` |
+| `release/X.Y` (Nth push) | `X.Y.0-RC.N` | `1.5.0-RC.3` |
+| `main` (tagged) | `X.Y.Z` | `1.5.0` |
+| `hotfix/*` | `X.Y.(Z+1)` | `1.5.1` |
+| `feature/*` | `X.Y.Z-name-hash-SNAPSHOT` | `1.5.0-new-widget-abc1234-SNAPSHOT` |
 
 ## Quality Gates
 
-### **Automated Checks**
-CircleCI enforces quality standards:
+CI enforces these automatically on every build:
 
-- **Build**: Maven compilation and packaging
+- **Compilation**: Maven build must succeed
 - **Tests**: All tests must pass
-- **Coverage**: 80% instruction, 95% class coverage
+- **Coverage**: 80% instruction, 95% class minimum (Jacoco)
 - **Style**: Checkstyle validation
-- **Security**: Dependency vulnerability scanning
+- **Security** (optional): Gitleaks, Semgrep, OWASP scanning
 
-### **Manual Validation**
-Team members validate releases:
-
-- **Functionality**: Core features work correctly
-- **Integration**: Modules integrate properly
-- **Documentation**: Release notes are complete
-- **User Impact**: Breaking changes documented
-
-## Release Communication
-
-### **Release Notes**
-Automatically generated from commits:
-
-- **Conventional Commits**: Parse commit messages
-- **Breaking Changes**: Highlight user impact
-- **New Features**: Document additions
-- **Bug Fixes**: List resolved issues
-
-### **User Notification**
-Communicate releases to users:
-
-- **GitHub Releases**: Primary release information
-- **Maven Central**: Artifact availability
-- **Documentation**: Update relevant wiki pages
-- **Community**: Announce in appropriate channels
+No artifacts are published if any gate fails.
 
 ## Troubleshooting
 
-### **Common Issues**
-- **Build Failures**: Check CI logs for errors
-- **Version Conflicts**: Verify version calculation
-- **Publishing Failures**: Check Maven Central credentials
-- **Test Failures**: Review test output and coverage
+### Common Issues
+- **Version not calculating correctly**: Ensure branch name matches `release/X.Y` format exactly (not `release/X.Y.Z`)
+- **Publishing failures**: Check that `qqq-maven-registry-credentials` context has valid Sonatype and GPG credentials
+- **GitHub Release not created**: `GITHUB_TOKEN` must be set as a project env var; only happens on `release` and `hotfix` branch types
+- **Orb version not updating**: Reruns use the old orb version; trigger a new pipeline instead
 
-### **Rollback Procedures**
-If release has critical issues:
+### Rollback
+
+If a release has critical issues:
 
 ```bash
-# Revert to previous version
-git revert <release-commit>
+# Option 1: Hotfix (preferred)
+git checkout main && git pull
+git checkout -b hotfix/1.5.1
+# fix the issue, push, merge (see Hotfix Workflow above)
+
+# Option 2: Revert the merge commit
+git checkout main
+git revert -m 1 <merge-commit-sha>
 git push origin main
-
-# Create emergency hotfix
-git checkout -b hotfix/1.5.2
-# Fix the issue
-git push origin hotfix/1.5.2
 ```
-
-## Best Practices
-
-### **Release Planning**
-- **Schedule releases** based on feature readiness
-- **Test thoroughly** before creating release branches
-- **Communicate changes** to users in advance
-- **Plan rollbacks** for critical issues
-
-### **Branch Management**
-- **Keep branches short-lived** (days, not weeks)
-- **Clean up branches** after merge
-- **Use descriptive names** for release branches
-- **Coordinate with team** on release timing
 
 ## See Also
 
-- [Branching & Versioning](Branching-and-Versioning) - Branching strategy
+- [CI/CD Setup with qqq-orb](CI-CD-Setup) - How to configure your repo's CircleCI
+- [Branching & Versioning](Branching-and-Versioning) - Branching strategy details
 - [Team Roles](Team-Roles) - Team responsibilities
-- [Semantic Versioning Policy](Semantic-Versioning-Policy) - Version numbering
+- [Semantic Versioning Policy](Semantic-Versioning-Policy) - Version numbering rules
+- [Changelog & Tagging](Changelog-and-Tagging) - Commit message conventions
