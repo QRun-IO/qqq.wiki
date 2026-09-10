@@ -26,7 +26,7 @@ Existing production QBits, qctl, and frontend replacement work are outside this 
 - Deprecated APIs are removed; update overrides and method calls to their replacement signatures.
 - API-shape cleanups affect context handling, filters, field conversions, backend variants, metadata customizers, route providers, builders, and related utilities.
 
-The [complete 4.0 migration guide](https://github.com/QRun-IO/qqq/blob/release/4.0.x/docs/migration/4.0.adoc) is the authoritative per-API checklist. Use it together with the [changelog](https://github.com/QRun-IO/qqq/blob/release/4.0.x/CHANGELOG.md).
+The [complete 4.0 migration guide](https://github.com/QRun-IO/qqq/blob/f8da5747096cf6185b1707e5c2c0a37310b64965/docs/migration/4.0.adoc) is the authoritative per-API checklist. Use it together with the [changelog](https://github.com/QRun-IO/qqq/blob/release/4.0.x/CHANGELOG.md).
 
 ## Upgrade workflow
 
