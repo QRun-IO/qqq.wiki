@@ -41,4 +41,4 @@ Keep mock or anonymous authentication confined to synthetic test data. Test the 
 
 Run the clean root build and the separate sample build from [Building Locally](Building-Locally). The configured Checkstyle rules and module-specific JaCoCo baselines are authoritative. Do not claim a coverage percentage from skipped tests or substitute a test-only run for `verify`/`install` gates.
 
-Starter and template verification is separate. A QBit template must also be renamed/generated as a new project and consumed in a host as required by its README. Core candidate acceptance includes the exact published candidate in the downstream acceptance application; local unit tests alone do not complete that gate.
+Starter and template verification is separate. A QBit template must also be renamed/generated as a new project and consumed in a QRun-owned test host as required by its README. Core candidate acceptance exercises the exact published candidate in the QQQ sample and `qqq-app-starter`, using first-party configuration and disposable fixtures. Record QRun's acceptance evidence as described in [Release Flow](Release-Flow); local unit tests alone do not complete that gate.
