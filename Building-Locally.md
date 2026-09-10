@@ -1,220 +1,45 @@
-# Building Locally
+# Building locally
 
-QQQ has a unique build system designed around metadata-driven development. This guide covers the QQQ-specific build process for framework developers working on QQQ itself.
+> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
 
-## QQQ Build Prerequisites
+## Choose a reference application
 
-### **Java 17+ Required**
-QQQ uses Java 17 features and won't build with older versions:
+The QQQ repository includes an H2 sample with seeded local data. The separate qqq-app-starter demonstrates a small MySQL application. Both target Java 21; their source READMEs give the commands for the checked-out revision.
+
+## Build the 4.0 sample
+
 ```bash
-java -version  # Must show Java 17+
-```
-
-### **Maven 3.8+**
-QQQ uses advanced Maven plugins that require recent versions:
-```bash
-mvn -version  # Must show Maven 3.8+
-```
-
-### **Git (Required)**
-QQQ's build system integrates with Git for version management and branch detection.
-
-## QQQ Build System Overview
-
-### **Version Management**
-QQQ uses a custom versioning approach:
-```xml
-<properties>
-    <revision>0.27.0-SNAPSHOT</revision>
-</properties>
-```
-
-**Key Points:**
-- Uses `revision` property instead of standard `version`
-- Version is managed by `versions-maven-plugin` in CI
-- GitFlow integration automatically handles version bumps
-- No manual version management needed
-
-### **Build Profiles**
-QQQ has three distinct build modes:
-
-#### **Default Profile** - Core Framework Only
-```bash
+git clone https://github.com/QRun-IO/qqq.git
+cd qqq
+git checkout 338fd27ed8d4f45c9673ef410fc38069f5db6062
 mvn clean install
-```
-**What it builds:**
-- `qqq-backend-core` - Framework foundation
-- All backend modules (RDBMS, filesystem, MongoDB, SQLite)
-- All middleware modules (Javalin, PicoCLI, Lambda, Slack)
-- Frontend dashboard framework
-
-#### **Sample Profile** - Include Sample Project
-```bash
-mvn clean install -P withSample
-```
-**Additional components:**
-- `qqq-sample-project` - For testing QQQ functionality
-- Database setup scripts for integration testing
-- Working examples to verify QQQ features
-
-#### **Release Profile** - Maven Central Publishing
-```bash
-mvn clean install -P release
-```
-**Features:**
-- GPG signing for artifacts
-- Source and Javadoc attachment
-- Maven Central deployment preparation
-
-## QQQ Build System Features
-
-### **Strict Code Quality**
-QQQ enforces high standards:
-```xml
-<coverage.haltOnFailure>true</coverage.haltOnFailure>
-<coverage.instructionCoveredRatioMinimum>0.80</coverage.instructionCoveredRatioMinimum>
-<coverage.classCoveredRatioMinimum>0.95</coverage.classCoveredRatioMinimum>
+mvn -f qqq-sample-project/pom.xml clean verify
+mvn -f qqq-sample-project/pom.xml exec:java \
+  -Dexec.mainClass=com.kingsrook.sampleapp.SampleJavalinServer \
+  -Dqqq.sample.mockAuthentication=true
 ```
 
-**Coverage Requirements:**
-- **Instructions**: 80% minimum
-- **Classes**: 95% minimum
-- **Build fails** if coverage drops below thresholds
+The sample is a separate Maven project, outside the root reactor. Building the framework first supplies its matching dependencies. Framework integration tests require Docker. Allow time for the first dependency download and full build.
 
-### **Custom Checkstyle Rules**
-QQQ uses Kingsrook-specific code style:
-```xml
-<configLocation>checkstyle/config.xml</configLocation>
-<headerLocation>checkstyle/license.txt</headerLocation>
-```
+Follow the [sample README](https://github.com/QRun-IO/qqq/tree/338fd27ed8d4f45c9673ef410fc38069f5db6062/qqq-sample-project) for the server command and authentication settings for that source revision. The server class is com.kingsrook.sampleapp.SampleJavalinServer, and the local dashboard is at http://localhost:8000/.
 
-**Enforced standards:**
-- Kingsrook copyright headers
-- Consistent code formatting
-- Naming conventions
-- Documentation requirements
+## Explore the sample
 
-### **Test Output Management**
-QQQ redirects test output by default:
-```xml
-<redirectTestOutputToFile>${testOutputToFile}</redirectTestOutputToFile>
-```
+Open People App, then Greetings App, then Person. Inspect a seeded record and the Greet Interactive process. The H2 database is temporary sample data; restarting the sample recreates it. Use local mock authentication only with sample data, and configure real authentication before exposing an application.
 
-**Default behavior:**
-- Test output goes to files under `target/surefire-reports/`
-- Console output suppressed for clean builds
-- Override with `-DtestOutputToFile=false`
+## Start your own application
 
-## QQQ Development Workflow
+The [app starter](https://github.com/QRun-IO/qqq-app-starter) contains a MySQL schema, environment settings, and a runnable server. Verify its dependency version against [release status](https://www.qrun.io/docs/migration/version-upgrades). The qctl production scaffold is maintained separately and is not one of the three QBit templates delivered with 4.0.
 
-### **Core Development**
-```bash
-# Build core framework only
-mvn clean install -pl qqq-backend-core
+Continue with [core concepts](https://www.qrun.io/docs/getting-started/concepts) and [tables](https://www.qrun.io/docs/guides/tables).
 
-# Run tests with coverage
-mvn test jacoco:report
 
-# Check code style
-mvn checkstyle:check
-```
+## Prerequisites and gates
 
-### **Module Development**
-```bash
-# Build specific module
-mvn clean install -pl qqq-backend-module-rdbms
+Use Java 21 and Maven 3.8 or later; verify both `java -version` and `mvn -version`. Git supplies the source checkout. Framework integration tests require Docker and access to dependency registries. The public sample does not require internal credentials or installation of the legacy dev-tool scripts.
 
-# Build module and dependencies
-mvn clean install -pl qqq-backend-module-rdbms -am
+The root reactor has 18 coordinates (two POMs and 16 JARs). The sample is a separate Maven build. The dashboard is a separately versioned dependency, not a frontend directory inside the core reactor.
 
-# Run integration tests
-mvn test -pl qqq-sample-project
-```
+Run `mvn clean install` from the root and `mvn -f qqq-sample-project/pom.xml clean verify` separately. The selected POMs define Checkstyle and module-specific JaCoCo baselines. Inspect each module's `target/surefire-reports` and coverage reports after failures. Test skipping is not release verification.
 
-### **Frontend Development**
-```bash
-# Navigate to frontend
-cd qqq-frontend-material-dashboard
-
-# Install dependencies
-npm install
-
-# Start development server
-npm start
-
-# Build for production
-npm run build
-```
-
-## QQQ Build Commands
-
-### **Quality Checks**
-```bash
-# Check code style
-mvn checkstyle:check
-
-# Run tests with coverage
-mvn test jacoco:report
-
-# Verify coverage thresholds
-mvn verify
-```
-
-### **Full Build**
-```bash
-# Complete build with all modules
-mvn clean install
-
-# Build with sample project
-mvn clean install -P withSample
-
-# Build for release
-mvn clean install -P release
-```
-
-### **Module-Specific Builds**
-```bash
-# Build single module
-mvn clean install -pl qqq-backend-core
-
-# Build module and dependencies
-mvn clean install -pl qqq-backend-module-rdbms -am
-
-# Build module tree
-mvn clean install -pl qqq-backend-core -amd
-```
-
-## Troubleshooting
-
-### **Common Build Issues**
-```bash
-# Java version mismatch
-java -version  # Must be 17+
-
-# Maven version too old
-mvn -version   # Must be 3.8+
-
-# Coverage failure
-mvn jacoco:report  # Check coverage report
-
-# Checkstyle failure
-mvn checkstyle:check  # Review style violations
-```
-
-### **Performance Optimization**
-```bash
-# Skip tests for faster build
-mvn clean install -DskipTests
-
-# Parallel build
-mvn clean install -T 1C
-
-# Offline mode (if dependencies cached)
-mvn clean install -o
-```
-
-## See Also
-
-- [Core Modules](Core-Modules) - Module details
-- [Developer Onboarding](Developer-Onboarding) - Full setup guide
-- [Testing](Testing) - Testing requirements
+For a focused module iteration, `mvn -pl qqq-backend-core -am clean verify` builds that module and its reactor dependencies. Complete the root and sample gates before release.

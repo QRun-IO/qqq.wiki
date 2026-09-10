@@ -1,6 +1,7 @@
 # QQQ Wiki
 
 * [Home](Home)
+* [QQQ 4.0 release and migration](QQQ-4.0)
 
 ## Getting Started
 

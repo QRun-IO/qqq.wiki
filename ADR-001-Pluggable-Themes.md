@@ -1,5 +1,9 @@
 # ADR-001: Pluggable Themes for Material Dashboard
 
+> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+
+> **Design record:** This page describes the theming proposal, not a verified 4.0 installation contract. The first release train retains dashboard `0.40.0`; confirm implementation and matching frontend support in the linked issue before applying the proposed API.
+
 **Status**: Accepted
 **Date**: 2024-12-28
 **Deciders**: QQQ Team

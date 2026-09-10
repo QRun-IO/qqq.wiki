@@ -1,5 +1,8 @@
 # Decision Logs
 
+> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`; final `4.0.0` is not yet published. [Release scope and migration](QQQ-4.0).
+
+
 QQQ uses Architecture Decision Records (ADRs) to document important technical decisions. This keeps our small team aligned and provides a searchable history of why we made certain choices.
 
 ## Quick Links
@@ -50,7 +53,7 @@ QQQ uses Architecture Decision Records (ADRs) to document important technical de
 ### **Team Involvement**
 - **Proposer**: Creates the ADR and drives discussion
 - **Team**: Reviews, asks questions, suggests alternatives
-- **Decision**: Whoever cares most makes the final call
+- **Decision**: Record the decision and its approving maintainers in the relevant issue or ADR
 - **Documentation**: Update status and add lessons learned
 
 ## ADR Index
@@ -113,7 +116,7 @@ ADRs are wiki pages named: `ADR-XXX-Short-Title.md`
 
 ## Example ADR
 
-### **ADR-001: Maven Module Structure**
+### **Illustrative template: Maven Module Structure**
 
 **Status**: Accepted  
 **Date**: 2024-01-15  

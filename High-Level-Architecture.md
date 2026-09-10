@@ -1,67 +1,20 @@
-# High-Level Architecture
+# High-level architecture
 
-QQQ uses a metadata-driven architecture where applications are defined through configuration rather than code.
+> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
 
-## Core Architecture
+QQQ applications combine Java metadata and application code. `QInstance` contains tables, backends, processes, apps, and other metadata. Actions operate through typed input/output contracts; Java `BackendStep` classes implement process behavior.
 
-```
-┌─────────────────────────────────────────────────────────────┐
-│                    QInstance (Metadata)                      │
-│  ┌──────────────┐ ┌──────────────┐ ┌──────────────────────┐ │
-│  │ Tables/Data  │ │ Actions/Logic│ │ Processes/Automation │ │
-│  └──────────────┘ └──────────────┘ └──────────────────────┘ │
-└─────────────────────────────────────────────────────────────┘
-                              │
-        ┌─────────────────────┼─────────────────────┐
-        ▼                     ▼                     ▼
-┌──────────────┐     ┌──────────────┐      ┌──────────────┐
-│   Backend    │     │  Middleware  │      │   Frontend   │
-│   Modules    │     │    Layer     │      │              │
-├──────────────┤     ├──────────────┤      ├──────────────┤
-│ RDBMS        │     │ Javalin HTTP │      │ React        │
-│ Filesystem   │     │ PicoCLI      │      │ Material-UI  │
-│ MongoDB      │     │ Lambda       │      │              │
-│ SQLite       │     │ Slack        │      │              │
-└──────────────┘     └──────────────┘      └──────────────┘
+```mermaid
+flowchart LR
+  Metadata[QInstance metadata] --> Middleware[Configured application entry points]
+  Middleware --> Actions[QQQ actions and process steps]
+  Actions --> Backends[Backend-specific implementations]
+  Backends --> Data[Application data sources]
+  Metadata --> Dashboard[Material Dashboard 0.40.0]
 ```
 
-## Design Principles
+`QContext` holds thread-local execution state. Application entry points establish context; code that initializes its own context must also clear it. Backends implement `QBackendModuleInterface` and operation-specific interfaces. Supported operations vary by backend.
 
-### Metadata-First
+Metadata producers assemble application definitions; they are Java interfaces with contracts in the selected source. Table metadata does not automatically create the SQL schema. Configure authentication, permissions, validation, and operational controls for the application and test them through every relevant entry point.
 
-Everything is defined through metadata in the `QInstance`:
-- **Tables** - Data structure, relationships, validation rules
-- **Actions** - Business logic with Input/Output contracts
-- **Processes** - Multi-step workflows and automation
-- **UI** - Dashboard layouts, widgets, forms
-
-### Action-Based Architecture
-
-Business logic lives in `AbstractQActionFunction` implementations that define Input/Output contracts.
-
-### Context Management
-
-`QContext` provides thread-local state management for QInstance, sessions, transactions, and action execution.
-
-### Pluggable Backends
-
-Backend modules implement `QBackendModuleInterface` to provide storage and processing capabilities.
-
-## Request Flow
-
-```
-Client → Javalin → Route Resolution → Action Execution → Backend → Database
-                                                                      │
-Client ← JSON/HTML ← Response ← Output ← Data ←────────────────────────
-```
-
-## Extension Points
-
-| Extension | Interface | Purpose |
-|-----------|-----------|---------|
-| Backend Modules | `QBackendModuleInterface` | Add storage backends |
-| Actions | `AbstractQActionFunction` | Custom business logic |
-| Metadata Producers | `MetaDataProducerInterface` | Define metadata types |
-| Middleware | Various interfaces | Protocol support |
-
-See [Core Modules](Core-Modules) for module details.
+See [Core Modules](Core-Modules), [Public API Overview](Public-API-Overview), and the [source reference](https://github.com/QRun-IO/qqq/tree/release/4.0.x/docs).

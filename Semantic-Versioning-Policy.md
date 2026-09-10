@@ -1,5 +1,8 @@
 # Semantic Versioning Policy
 
+> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`; final `4.0.0` is not yet published. [Release scope and migration](QQQ-4.0).
+
+
 QQQ follows [Semantic Versioning 2.0.0](https://semver.org/) to ensure predictable releases and safe upgrades for users.
 
 ## Quick Links
@@ -47,7 +50,7 @@ SemVer applies to these public interfaces that users depend on:
 
 - **Java APIs**: Public classes, methods, interfaces, constants, exceptions
 - **Configuration**: Environment variables, config files, database parameters
-- **Network Interfaces**: REST endpoints, gRPC services, WebSocket formats
+- **Network Interfaces**: REST endpoints, other network contracts where provided
 - **CLI Commands**: Command names, arguments, output formats
 - **Database Schemas**: Table structures, indexes, stored procedures
 
@@ -67,18 +70,9 @@ SemVer applies to these public interfaces that users depend on:
 
 ## Deprecation Policy
 
-QQQ follows a **two-version deprecation policy**:
+Deprecate ordinary public API removals, supply an alternative, and document the approved removal release. Follow the specific source annotation and migration guide; see [Deprecation Policy](Deprecation-Policy).
 
-1. **Mark as deprecated** with `@Deprecated` annotation
-2. **Keep available** for at least one major version
-3. **Remove in next major version**
 
-```java
-@Deprecated(since = "1.5.0", forRemoval = true)
-public class OldClass {
-    // Will be removed in 3.0.0
-}
-```
 
 ## See Also
 

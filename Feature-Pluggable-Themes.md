@@ -1,10 +1,14 @@
 # Pluggable Themes
 
+> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+
+> **Design record:** This page describes the theming proposal, not a verified 4.0 installation contract. The first release train retains dashboard `0.40.0`; confirm implementation and matching frontend support in the linked issue before applying the proposed API.
+
 Enable user-definable theme support for qqq-frontend-material-dashboard, allowing customization of colors, logos, fonts, sizes, icons, and images through backend configuration.
 
 **Status**: In Development
 **Epic**: [#290](https://github.com/QRun-IO/qqq/issues/290)
-**ADR**: [ADR-001](https://github.com/QRun-IO/qqq/blob/develop/docs/decisions/ADR-001-pluggable-themes.md)
+**ADR**: [ADR-001](ADR-001-Pluggable-Themes)
 
 ## Overview
 
@@ -146,6 +150,6 @@ These features are out of scope for the initial implementation:
 
 ## See Also
 
-- [ADR-001: Pluggable Themes](https://github.com/QRun-IO/qqq/blob/develop/docs/decisions/ADR-001-pluggable-themes.md)
+- [ADR-001: Pluggable Themes](ADR-001-Pluggable-Themes)
 - [High-Level Architecture](High-Level-Architecture)
 - [Feature Development](Feature-Development)

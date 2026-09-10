@@ -1,275 +1,41 @@
-# QBit Development
+# QBit development
 
-QBits are modular extensions that add functionality to QQQ applications. This guide covers QBit types, creation, development, and publishing.
+> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
 
-## Quick Links
+## Choose a template
 
-- [Home](Home)
-- [QBit Templates](https://github.com/QRun-IO?q=qbit-template&type=all)
-- [Existing QBits](https://github.com/QRun-IO?q=qbit-&type=all)
-- [High-Level Architecture](High-Level-Architecture)
+| Template | Purpose |
+|---|---|
+| [Application](https://github.com/QRun-IO/qbit-template-application) | Tables, processes, navigation, and widgets |
+| [Data](https://github.com/QRun-IO/qbit-template-data) | Reference data and sync scaffolding |
+| [Extension](https://github.com/QRun-IO/qbit-template-extension) | Framework customizers and infrastructure behavior |
 
-## QBit Types
+Use the repository template feature, then rename Maven coordinates, Java packages, classes, and metadata names. Follow its getting-started guide and run mvn clean verify on the generated project. These are scaffolds; supply business rules, integration credentials, tests, and host configuration.
 
-QBits fall into three categories based on their purpose and scope:
+## Register in the host
 
-| Type | Purpose | Provides | Template |
-|------|---------|----------|----------|
-| **Extension** | Framework infrastructure | Backends, integrations, capabilities | [qbit-template-extension](https://github.com/QRun-IO/qbit-template-extension) |
-| **Data** | Reference data | Entities, sync processes, seed data | [qbit-template-data](https://github.com/QRun-IO/qbit-template-data) |
-| **Application** | Mini-applications | Complete features with UI | [qbit-template-application](https://github.com/QRun-IO/qbit-template-application) |
+QBits use a producer and a component-specific config. The data template demonstrates withConfig followed by produce(qInstance, "example-data"). The host must define the backend before production and validate the assembled QInstance. Prefixing tables alone is insufficient for multiple instances: process names, possible-value sources, and references must also be unique.
 
-### Extension QBits
+## Versions and publication
 
-Extend QQQ's infrastructure with new backends, authentication methods, or framework capabilities.
+Choose a real released dependency version and verify its compatibility with your host. The 4.0 build-parent target is com.kingsrook:qbit-build-parent:2.0.0, published after final core. Check [release status](https://www.qrun.io/docs/migration/version-upgrades) before using it. Existing production QBits are outside this release train's certification.
 
-**Examples:**
-- `qbit-sftp-data-integration` - SFTP file import/export
-- `qbit-webhooks` - Inbound/outbound webhook support
-- `qbit-standard-process-trace` - Process execution tracing
+Publish your own component through its configured Maven release process. The template example artifacts are not published components, and no qbits-registry registration is required by the framework. Preserve each component's LICENSE and NOTICE.
 
-**Use When:**
-- Adding new backend types (databases, APIs, storage)
-- Implementing authentication/authorization systems
-- Extending framework capabilities
 
-### Data QBits
+## Choose a component release
 
-Provide reference data that applications commonly need, with sync processes to keep data current.
+Confirm that the component exists, has a published artifact, and documents compatibility with your QQQ version. Use its actual Maven coordinates and an exact version. The QQQ BOM aligns core modules; it does not certify or automatically install every QBit.
 
-**Examples:**
-- US States and cities data
-- Currency codes and exchange rates
-- Industry classification codes
+## Integrate deliberately
 
-**Use When:**
-- Sharing standardized reference data
-- Data requires periodic synchronization
-- Multiple applications need the same data
-
-### Application QBits
-
-Complete mini-applications with entities, processes, and UI components.
-
-**Examples:**
-- `qbit-user-role-permissions` - Role-based access control
-- `qbit-workflows` - User-defined workflow automation
-- `qbit-customizable-table-views` - Table view customization
-
-**Use When:**
-- Building reusable application features
-- Functionality includes user interface components
-- Feature is complete and self-contained
-
-## Creating a QBit
-
-### 1. Choose Template
-
-Select the appropriate template for your QBit type:
+Add the documented Maven dependency, instantiate the component's configuration and producer, and register its metadata after the required host backends are defined. Run QInstanceValidator over the complete instance.
 
 ```bash
-# For extension QBits
-gh repo create my-qbit --template QRun-IO/qbit-template-extension
-
-# For data QBits
-gh repo create my-qbit --template QRun-IO/qbit-template-data
-
-# For application QBits
-gh repo create my-qbit --template QRun-IO/qbit-template-application
+mvn dependency:tree
+mvn clean verify
 ```
 
-### 2. Configure pom.xml
+Inspect mixed QQQ versions and test the component's real behavior, permissions, and persistence in the host. qctl qbit add is not the installation contract for the current native CLI.
 
-Update Maven coordinates and dependencies:
-
-```xml
-<parent>
-   <groupId>com.kingsrook.qqq</groupId>
-   <artifactId>qbit-bom</artifactId>
-   <version>LATEST</version>
-</parent>
-
-<artifactId>qbit-your-qbit-name</artifactId>
-<name>QBit: Your QBit Name</name>
-```
-
-### 3. Implement QBit Interface
-
-Each QBit must implement `QBitInterface`:
-
-```java
-public class YourQBit implements QBitInterface
-{
-   @Override
-   public String getName()
-   {
-      return "yourQBit";
-   }
-
-   @Override
-   public QBitMetaData getMetaData()
-   {
-      return new QBitMetaData()
-         .withName(getName())
-         .withDescription("Description of your QBit")
-         .withVersion("1.0.0");
-   }
-
-   @Override
-   public void register(QInstance qInstance) throws QException
-   {
-      // Register tables, processes, widgets, etc.
-   }
-}
-```
-
-### 4. Add Components
-
-Depending on QBit type, add:
-
-- **Tables** - Define entities and their metadata
-- **Processes** - Business logic and workflows
-- **Widgets** - Dashboard components
-- **Scripts** - Automation scripts
-- **Reports** - Report definitions
-
-## QBit Architecture
-
-### Package Structure
-
-```
-src/main/java/com/kingsrook/qqq/qbit/yourqbit/
-├── YourQBit.java           # Main QBit class
-├── model/
-│   └── YourEntity.java     # Entity classes
-├── metadata/
-│   └── YourTableMetaDataProducer.java
-├── process/
-│   └── YourProcess.java
-└── widget/
-    └── YourWidget.java
-```
-
-### Registration Pattern
-
-QBits register their components during application startup:
-
-```java
-@Override
-public void register(QInstance qInstance) throws QException
-{
-   // Register tables
-   qInstance.addTable(new YourTableMetaDataProducer().produce(qInstance));
-
-   // Register processes
-   qInstance.addProcess(new YourProcessMetaDataProducer().produce(qInstance));
-
-   // Register widgets
-   qInstance.addWidget(new YourWidgetMetaDataProducer().produce(qInstance));
-}
-```
-
-### Dependencies
-
-QBits can depend on other QBits:
-
-```java
-@Override
-public List<QBitDependency> getDependencies()
-{
-   return List.of(
-      new QBitDependency("qbit-user-role-permissions", "1.0.0")
-   );
-}
-```
-
-## Best Practices
-
-### Naming
-
-- **Repository**: `qbit-descriptive-name`
-- **Package**: `com.kingsrook.qqq.qbit.descriptivename`
-- **Class**: `DescriptiveNameQBit`
-- **Metadata names**: Use `lowerCaseFirstCamelStyle`
-
-### Configuration
-
-Make QBits configurable:
-
-```java
-public class YourQBitConfig
-{
-   private Boolean enableFeatureX = true;
-   private String defaultValue = "default";
-
-   // Fluent setters
-   public YourQBitConfig withEnableFeatureX(Boolean enable)
-   {
-      this.enableFeatureX = enable;
-      return this;
-   }
-}
-```
-
-### Testing
-
-- Minimum 80% instruction coverage
-- Minimum 95% class coverage
-- Test all registration paths
-- Test integration with other QBits
-
-### Documentation
-
-Each QBit should include:
-
-- **README.md** - Overview, installation, configuration
-- **CHANGELOG.md** - Version history
-- **Javadoc** - API documentation
-
-## Publishing
-
-### Version Management
-
-QBits follow semantic versioning aligned with QQQ core:
-
-- Use `qbit-bom` as parent POM
-- Inherit version management from BOM
-- Release alongside QQQ when breaking changes occur
-
-### Maven Central
-
-QBits are published to Maven Central:
-
-```xml
-<dependency>
-   <groupId>com.kingsrook.qqq</groupId>
-   <artifactId>qbit-your-qbit-name</artifactId>
-   <version>1.0.0</version>
-</dependency>
-```
-
-### Release Process
-
-1. Update version in pom.xml
-2. Update CHANGELOG.md
-3. Create release branch
-4. Run CI/CD pipeline (uses qqq-orb)
-5. Tag and publish to Maven Central
-
-## Existing QBits
-
-| QBit | Type | Description | Min QQQ |
-|------|------|-------------|---------|
-| [qbit-user-role-permissions](https://github.com/QRun-IO/qbit-user-role-permissions) | Application | Role-based access control | 0.24.0 |
-| [qbit-workflows](https://github.com/QRun-IO/qbit-workflows) | Application | User-defined workflows | 0.25.0 |
-| [qbit-webhooks](https://github.com/QRun-IO/qbit-webhooks) | Extension | Webhook support | 0.24.0 |
-| [qbit-standard-process-trace](https://github.com/QRun-IO/qbit-standard-process-trace) | Extension | Process tracing | 0.24.0 |
-| [qbit-sftp-data-integration](https://github.com/QRun-IO/qbit-sftp-data-integration) | Extension | SFTP import/export | 0.24.0 |
-| [qbit-customizable-table-views](https://github.com/QRun-IO/qbit-customizable-table-views) | Application | Table view customization | 0.25.0 |
-
-## See Also
-
-- [High-Level Architecture](High-Level-Architecture) - QQQ architecture overview
-- [Core Modules](Core-Modules) - Core framework modules
-- [Compatibility Matrix](Compatibility-Matrix) - Version compatibility
-- [QBIT_TYPE_TAXONOMY.md](https://github.com/QRun-IO/qbit-template/blob/main/QBIT_TYPE_TAXONOMY.md) - Detailed type definitions
+The 4.0 QBit build-parent target is com.kingsrook:qbit-build-parent:2.0.0, following final core publication. Check [release status](https://www.qrun.io/docs/migration/version-upgrades) before selecting that parent. Production QBits remain a separate migration effort.
