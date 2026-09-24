@@ -1,8 +1,8 @@
 # Pluggable Themes
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
-> **Design record:** This page describes the theming proposal, not a verified 4.0 installation contract. The first release train retains dashboard `0.40.0`; confirm implementation and matching frontend support in the linked issue before applying the proposed API.
+> **Design record:** This page describes the theming proposal, not a verified 4.0 installation contract. The first release train retains dashboard `0.41.0`; confirm implementation and matching frontend support in the linked issue before applying the proposed API.
 
 Enable user-definable theme support for qqq-frontend-material-dashboard, allowing customization of colors, logos, fonts, sizes, icons, and images through backend configuration.
 

@@ -1,6 +1,6 @@
 # Developer onboarding
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Use [Building Locally](Building-Locally) to verify Java 21, Maven, Docker, the framework build, and the sample. A public source build does not require macOS, Homebrew, 1Password, or QRun organization credentials. Internal deployment and publication access are separate maintainer responsibilities.
 

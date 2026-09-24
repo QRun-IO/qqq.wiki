@@ -1,6 +1,6 @@
 # CircleCI configuration and publication
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Read the selected repository's `.circleci/config.yml` and pinned orb source before adapting CI. The 4.0 core candidate uses `kingsrook/qqq-orb@0.6.0`; other ecosystem repos may use different workflows. Copying a generic wiki template can skip required analysis or publish the wrong artifact.
 

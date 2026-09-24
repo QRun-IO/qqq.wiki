@@ -1,6 +1,6 @@
 # High-level architecture
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 QQQ applications combine Java metadata and application code. `QInstance` contains tables, backends, processes, apps, and other metadata. Actions operate through typed input/output contracts; Java `BackendStep` classes implement process behavior.
 
@@ -10,7 +10,7 @@ flowchart LR
   Middleware --> Actions[QQQ actions and process steps]
   Actions --> Backends[Backend-specific implementations]
   Backends --> Data[Application data sources]
-  Metadata --> Dashboard[Material Dashboard 0.40.0]
+  Metadata --> Dashboard[Material Dashboard 0.41.0]
 ```
 
 `QContext` holds thread-local execution state. Application entry points establish context; code that initializes its own context must also clear it. Backends implement `QBackendModuleInterface` and operation-specific interfaces. Supported operations vary by backend.

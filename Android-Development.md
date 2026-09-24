@@ -1,6 +1,6 @@
 # Android development
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 The Android client is an experimental, separate development scope. QQQ 4.0 does not certify an Android package version, Kotlin client API, or compatibility range. The previous `io.qrun:qqq-android:0.1.0` installation example and client snippets were not verified release instructions.
 

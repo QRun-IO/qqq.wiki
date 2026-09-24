@@ -1,6 +1,6 @@
 # QQQ 4.0 FAQ
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 ## Is qqq really free?
 
@@ -24,7 +24,7 @@ Yes. Build a Java application and run it on infrastructure you control. You conf
 
 ## Can I customize the generated UI?
 
-The metadata-driven dashboard supports table layouts, apps, processes, and widgets. Custom frontend work is possible through the application middleware/API contract. The dashboard version remains 0.40.0 for this release train.
+The metadata-driven dashboard supports table layouts, apps, processes, and widgets. Custom frontend work is possible through the application middleware/API contract. This release train uses Material Dashboard 0.41.0.
 
 ## How does qqq handle security?
 
@@ -44,7 +44,7 @@ QQQ provides processes with Java backend steps and scheduling facilities. Queue 
 
 ## How often is qqq updated?
 
-Consult repository tags and release notes for actual releases. The current documented published candidate is 4.0.0-RC.2; final 4.0.0 is not yet available.
+Consult repository tags and release notes for actual releases. QQQ 4.0.0 is available. See the tagged release notes and migration guidance for its scope and limitations.
 
 ## Can I create my own qBits?
 

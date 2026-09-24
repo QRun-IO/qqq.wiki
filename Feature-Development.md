@@ -1,6 +1,6 @@
 # Feature development
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Start with a concrete issue and a bounded use case. Inspect the relevant source interfaces and existing tests before changing behavior. Discuss breaking APIs, new modules, and cross-repository contracts with maintainers and record the decision in the issue or ADR.
 

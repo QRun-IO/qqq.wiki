@@ -1,6 +1,6 @@
 # Deprecation and migration
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`; final `4.0.0` is not yet published. [Release scope and migration](QQQ-4.0).
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Deprecate public APIs before ordinary removal, provide an alternative, and document the intended removal release. Preserve a migration window and use a major release for incompatible removals. The actual annotation, release notes, and approved migration guide define the schedule for each API; the old wiki examples gave conflicting version timelines.
 

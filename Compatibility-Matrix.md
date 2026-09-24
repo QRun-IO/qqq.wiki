@@ -1,16 +1,16 @@
 # QQQ 4.0 compatibility
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 | Component | 4.0 train requirement or status |
 |---|---|
 | Java | Java 21 |
 | Maven | 3.8 or later |
-| Core framework | Published candidate `4.0.0-RC.2`; final pending |
+| Core framework | `4.0.0` |
 | Framework BOM | `com.kingsrook.qqq:qqq-bom-pom` |
 | Core reactor | 18 coordinates: two POMs and 16 JARs |
-| Material Dashboard | Remains `0.40.0` |
-| QBit build parent | `com.kingsrook:qbit-build-parent:2.0.0` follows publication of final core |
+| Material Dashboard | `0.41.0`, independently versioned |
+| QBit build parent | `com.kingsrook:qbit-build-parent:2.0.0`; imports final core `4.0.0` |
 | Sample / starter / three QBit templates | Included in the first release train; verify the selected source and dependency versions |
 | Production business qBits | Separate compatibility review and release |
 | Frontend replacement / Android / qRun / qStudio | Separate product or development scopes |

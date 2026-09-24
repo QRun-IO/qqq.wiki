@@ -1,6 +1,6 @@
 # Maintainer and contributor responsibilities
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`; final `4.0.0` is not yet published. [Release scope and migration](QQQ-4.0).
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Repository access, code ownership, and branch protection are defined by the current GitHub configuration and repository files. This wiki does not grant access or override review rules. The old fixed team-size and universal-access description was not a reliable source for those permissions.
 

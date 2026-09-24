@@ -1,6 +1,6 @@
 # Code review standards
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Follow the selected repository's `CODE_STYLE.md`, Checkstyle configuration, scoped contributor instructions, and POM gates. Current branch protection and code-owner requirements are authoritative; a historical wiki claim that any one approval is sufficient does not override them.
 

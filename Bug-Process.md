@@ -1,6 +1,6 @@
 # Bug reporting and resolution
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`; final `4.0.0` is not yet published. [Release scope and migration](QQQ-4.0).
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Report a reproducible issue with the exact QQQ version and source reference, Java and Maven versions, operating environment, affected backend, steps, expected result, and actual result. Include a minimal example and relevant error context with secrets and private data removed.
 

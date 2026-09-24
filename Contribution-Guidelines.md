@@ -1,6 +1,6 @@
 # Contribution guidelines
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`; final `4.0.0` is not yet published. [Release scope and migration](QQQ-4.0).
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 Contributions include code, tests, documentation, reproducible bug reports, and concrete feature proposals. Find or create a relevant issue and explain the use case before beginning a broad or breaking change.
 

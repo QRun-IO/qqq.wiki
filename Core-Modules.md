@@ -1,6 +1,6 @@
 # Core modules
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 The core reactor publishes the following 18 coordinates. Import `qqq-bom-pom` in dependency management, then add only the modules your application uses. See [installation](https://www.qrun.io/docs/getting-started/installation) for complete Maven syntax.
 
@@ -27,6 +27,6 @@ The core reactor publishes the following 18 coordinates. Import `qqq-bom-pom` in
 
 Backend modules provide storage-specific action implementations. Middleware modules provide configured HTTP, command-line, event, or other application entry points. Core has its own third-party dependencies; it is not dependency-free.
 
-The sample is outside the root reactor. Material Dashboard `0.40.0` is a separate repository and dependency. S3 support belongs to the filesystem facilities; it is not an additional reactor coordinate. Review the actual backend implementation before assuming support for a storage vendor, operation, query feature, or transaction boundary.
+The sample is outside the root reactor. Material Dashboard `0.41.0` is a separate repository and dependency. S3 support belongs to the filesystem facilities; it is not an additional reactor coordinate. Review the actual backend implementation before assuming support for a storage vendor, operation, query feature, or transaction boundary.
 
 [Architecture](High-Level-Architecture) · [Build locally](Building-Locally)

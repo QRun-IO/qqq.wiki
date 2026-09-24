@@ -1,6 +1,6 @@
 # Testing QQQ 4.0
 
-> **4.0 release review — September 10, 2026.** The documented published candidate is `4.0.0-RC.2`. Final `4.0.0` is not yet published. See [QQQ 4.0](QQQ-4.0) for scope and acceptance gates.
+> **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
 ## Build and validate
 
@@ -42,3 +42,5 @@ Keep mock or anonymous authentication confined to synthetic test data. Test the 
 Run the clean root build and the separate sample build from [Building Locally](Building-Locally). The configured Checkstyle rules and module-specific JaCoCo baselines are authoritative. Do not claim a coverage percentage from skipped tests or substitute a test-only run for `verify`/`install` gates.
 
 Starter and template verification is separate. A QBit template must also be renamed/generated as a new project and consumed in a QRun-owned test host as required by its README. Core candidate acceptance exercises the exact published candidate in the QQQ sample and `qqq-app-starter`, using first-party configuration and disposable fixtures. Record QRun's acceptance evidence as described in [Release Flow](Release-Flow); local unit tests alone do not complete that gate.
+
+For 4.0, the 48 source-coverage groups and separate published-stage `train.bom` coverage group ([#627](https://github.com/QRun-IO/qqq/issues/627)) are deferred under [#534](https://github.com/QRun-IO/qqq/issues/534). The ledger reports those gaps; required release tests, BOM/artifact/signature verification and clean-cache public-artifact acceptance still apply.
