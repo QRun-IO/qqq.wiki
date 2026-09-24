@@ -2,11 +2,49 @@
 
 > **QQQ 4.0 release.** Final `4.0.0` is available. See [QQQ 4.0](QQQ-4.0) for release scope and migration guidance.
 
-## Choose a reference application
+## Run an editable local app
 
-The QQQ repository includes an H2 sample with seeded local data. The separate qqq-app-starter demonstrates a small MySQL application. Both target Java 21; their source READMEs give the commands for the checked-out revision.
+The quickstart clones the sample application source and opens it with the Next dashboard. Edit the Java application locally while consuming published QQQ 4.0.0 dependencies. The Next dashboard remains a compatible preview; [widget parity limitations](https://github.com/QRun-IO/qqq/issues/550) are separate from the Material Dashboard 0.41.0 workflow below. Multi-component process steps that pair a primary record list with a form summary currently omit the accompanying summary ([#645](https://github.com/QRun-IO/qqq/issues/645)).
 
-## Build the 4.0 sample
+## Prerequisites
+
+Use macOS, Linux or Windows WSL with a Java 21 JDK, Git, curl, unzip, Bash and a running Docker daemon. Run these commands in Bash, not native PowerShell. The launcher checks Java, the compiler, Git, curl, unzip and Docker before starting. Maven Wrapper verifies its pinned ZIP checksum; unzip extracts that distribution. Keep ports 3000 and 8000 free. You do not need to install Maven or Node.js, configure a database, or create an account: the checkout includes Maven Wrapper, the dashboard uses a prebuilt container, and the app seeds a local H2 database.
+
+## Start the app
+
+Download the launcher to a local file, then run it:
+
+```bash
+curl --fail --location --output quickstart.sh https://raw.githubusercontent.com/QRun-IO/qqq/quickstart-4.0.0/quickstart.sh
+bash quickstart.sh
+```
+
+By default, this creates a new `qqq-sample` directory. To choose another new directory, use `bash quickstart.sh my-qqq-app` instead of the second command. The launcher checks out the signed `quickstart-4.0.0` source tag, compiles only the sample against published QQQ 4.0.0, and starts the prebuilt Next dashboard `ghcr.io/qrun-io/qqq-frontend-next:0.1.0`. The first run downloads the app source, Maven, dependencies and dashboard image.
+
+Open [localhost:3000/app/person](http://localhost:3000/app/person) if the browser does not open automatically. Explore the seeded Person records. The Java backend runs on port 8000; the Next dashboard runs on port 3000. Mock authentication and synthetic sample data are for local exploration, not a production authentication setup.
+
+## Startup target and measured run
+
+The target is a usable local app within **90 seconds after prerequisites are installed and Docker is running**. A public cold-start check on 2026-09-24 reached the real seeded Next page in **43.6 seconds**.
+
+That run used a fresh Ubuntu 26.04 aarch64 VM with 4 vCPUs and 6 GiB RAM on a Mac, with Java 21, Git and Docker preinstalled. Chrome ran on the host through local port forwarding. There was no prior app checkout, Maven Wrapper/dependency cache, Docker image/layer cache, browser application cache or registry login. The measurement included the bootstrap download, clone, all application downloads, compilation, startup and the first usable page. Prerequisite installation was excluded. Download speed and machine resources affect your result; 90 seconds is a target, not a guarantee.
+
+## Edit and rerun
+
+Press Ctrl+C in the launcher terminal to stop the app and dashboard container it started. Edit Java files under `qqq-sample/qqq-sample-project/src/main/java`, then run the launcher from the checkout:
+
+```bash
+cd qqq-sample
+./quickstart.sh
+```
+
+Use your chosen directory name if you supplied one. Rerunning recompiles the application; restarting recreates the in-memory sample data. The editable checkout remains on disk. Build and application output is in `quickstart.log` in the checkout. If a prerequisite, download or build fails, follow the launcher message and inspect that log.
+
+## Framework contributor and Material workflow
+
+Use this separate path when changing the framework itself or running its full test suite. It builds the framework source and serves Material Dashboard 0.41.0 at port 8000; it is not required for the app-source quickstart above.
+
+### Build from framework source
 
 ```bash
 git clone https://github.com/QRun-IO/qqq.git
@@ -23,7 +61,7 @@ The sample is a separate Maven project, outside the root reactor. Building the f
 
 Follow the [sample README](https://github.com/QRun-IO/qqq/tree/v4.0.0/qqq-sample-project) for the server command and authentication settings for that source revision. The server class is com.kingsrook.sampleapp.SampleJavalinServer, and the local dashboard is at http://localhost:8000/.
 
-## Explore the sample
+### Explore the Material sample
 
 Open People App, then Greetings App, then Person. Inspect a seeded record and the Greet Interactive process. The H2 database is temporary sample data; restarting the sample recreates it. Use local mock authentication only with sample data, and configure real authentication before exposing an application.
 
@@ -66,7 +104,7 @@ The [app starter](https://github.com/QRun-IO/qqq-app-starter) contains a MySQL s
 Continue with [core concepts](https://www.qrun.io/docs/getting-started/concepts) and [tables](https://www.qrun.io/docs/guides/tables).
 
 
-## Prerequisites and gates
+## Framework contributor prerequisites and gates
 
 Use Java 21 and Maven 3.8 or later; verify both `java -version` and `mvn -version`. Git supplies the source checkout. Framework integration tests require Docker and access to dependency registries. The public sample does not require internal credentials or installation of the legacy dev-tool scripts.
 

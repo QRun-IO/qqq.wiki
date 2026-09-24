@@ -19,6 +19,12 @@ QQQ 4.0.0 is available, with source tagged [v4.0.0](https://github.com/QRun-IO/q
 
 Existing production QBits, qctl, and frontend replacement work are outside this release train. A catalog entry is not proof of 4.0 compatibility. Check each dependency's release notes, POM, and tests.
 
+## Local app quickstart
+
+The [app-source quickstart](Building-Locally#run-an-editable-local-app) uses the signed `quickstart-4.0.0` source tag with published QQQ 4.0.0 and the prebuilt Next dashboard 0.1.0. It clones editable Java sample code, compiles that application with Maven Wrapper and seeds local H2 data. Run the launcher in Bash on macOS, Linux or Windows WSL, not native PowerShell. It requires a Java 21 JDK, Git, curl, unzip and a running Docker daemon; it does not require installing Maven or Node.js or setting up a database/account. Next is the default for this quickstart and remains a compatible preview with [widget parity limits](https://github.com/QRun-IO/qqq/issues/550). The separate framework-contributor path retains Material Dashboard 0.41.0. Multi-component process steps that pair a primary record list with a form summary currently omit the accompanying summary ([#645](https://github.com/QRun-IO/qqq/issues/645)).
+
+The [measured cold-start run](Building-Locally#startup-target-and-measured-run) reached the seeded Next page in 43.6 seconds, including the bootstrap, source, wrapper, dependencies, image downloads and build on the stated fresh Linux VM. The 90-second target starts after prerequisites are installed; it is not a guarantee for every machine or connection.
+
 ## Breaking changes
 
 - Javalin packages move from com.kingsrook.qqq.backend.javalin to com.kingsrook.qqq.middleware.javalin.
